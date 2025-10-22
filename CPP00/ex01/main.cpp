@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.cpp                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/22 16:25:59 by mez-zahi          #+#    #+#             */
+/*   Updated: 2025/10/22 16:26:01 by mez-zahi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "PhoneBook.hpp"
 #include <iostream>
 #include <string>
@@ -7,8 +19,8 @@ int main()
 {
     PhoneBook phoneBook; 
     std::string command;
-
     std::cout << "Welcome to your awesome PhoneBook!\n";
+
 
 	while (true)
 	{
