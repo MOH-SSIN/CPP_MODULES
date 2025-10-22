@@ -129,8 +129,158 @@ public → ceux utilisés depuis l’extérieur
 
 ✅ Le Makefile doit compiler correctement :
 
-🎯 5. Exemple d’exécution
+🧱 6) Structure des fichiers
 
+Voici les fichiers que tu dois créer dans ton dossier ex01/ :
+
+ex01/
+│
+├── Makefile
+├── main.cpp
+├── Contact.hpp
+├── Contact.cpp
+├── PhoneBook.hpp
+└── PhoneBook.cpp
+
+📘 7) Le rôle de chaque fichier
+🔹 main.cpp
+
+�� C’est ton programme principal.
+Il gère la boucle du programme (les commandes ADD, SEARCH, EXIT).
+
+Contenu principal :
+
+Crée un objet PhoneBook
+
+Demande une commande à l’utilisateur
+
+Appelle la bonne fonction (addContact, searchContact, etc.)
+
+Quitte avec EXIT
+
+🔹 Contact.hpp
+
+👉 C’est le fichier d’en-tête de la classe Contact.
+Il déclare :
+
+les attributs privés du contact (firstName, lastName, nickname, etc.)
+
+les fonctions publiques pour :
+
+définir les infos du contact (setContact)
+
+afficher un résumé (displayShortInfo)
+
+afficher les infos complètes (displayFullInfo)
+
+⚠️ Très important :
+
+Tous les attributs doivent être private
+
+Mets les #include nécessaires
+
+Protège le fichier avec des include guards
+
+🔹 Contact.cpp
+
+👉 C’est le fichier d’implémentation de la classe Contact.
+Tu définis ici toutes les fonctions déclarées dans Contact.hpp.
+
+Exemples :
+
+void Contact::setContact(...) → lit et enregistre les infos du contact
+
+void Contact::displayShortInfo() → affiche les infos dans le tableau (SEARCH)
+
+void Contact::displayFullInfo() → affiche tous les champs (si l’utilisateur choisit un index)
+
+🔹 PhoneBook.hpp
+
+👉 C’est le fichier d’en-tête de la classe PhoneBook.
+
+Il doit contenir :
+
+un tableau de 8 contacts → Contact contacts[8];
+
+un index courant pour savoir où ajouter le prochain contact
+
+les fonctions publiques :
+
+void addContact();
+
+void searchContact();
+
+⚠️ Inclure Contact.hpp ici, car PhoneBook utilise la classe Contact.
+
+🔹 PhoneBook.cpp
+
+👉 C’est le fichier d’implémentation de la classe PhoneBook.
+
+Tu y définis les fonctions :
+
+addContact() → ajoute un nouveau contact
+
+searchContact() → affiche la liste + gère la recherche par index
+
+Astuce :
+
+Garde un compteur pour savoir combien de contacts ont été ajoutés
+
+Si on dépasse 8, recommence à l’index 0 (index = (index + 1) % 8;)
+
+🔹 Makefile
+
+👉 Il sert à compiler ton projet.
+Voici un exemple complet :
+
+NAME = phonebook
+CXX = c++
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+
+SRC = main.cpp Contact.cpp PhoneBook.cpp
+OBJ = $(SRC:.cpp=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJ)
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
+
+clean:
+	rm -f $(OBJ)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+📂 8 ) Organisation logique du projet
+Étape 1 — créer les classes
+
+D’abord créer Contact.hpp et Contact.cpp
+
+Puis PhoneBook.hpp et PhoneBook.cpp
+
+Étape 2 — coder les fonctions dans cet ordre :
+
+Contact::setContact()
+→ lire les 5 champs de l’utilisateur
+
+PhoneBook::addContact()
+→ appeler setContact() pour ajouter un contact
+
+PhoneBook::searchContact()
+→ afficher la table + demander un index
+
+Contact::displayShortInfo()
+→ afficher résumé (10 caractères max)
+
+Contact::displayFullInfo()
+→ afficher tous les champs
+
+main.cpp
+→ gérer les commandes dans une boucle infinie
+
+🧭 9)  Exemple de déroulement
 $ ./phonebook
 Enter command (ADD, SEARCH, EXIT): ADD
 First name: Mohsin
@@ -154,4 +304,6 @@ Darkest secret: Je dors en cours 😅
 
 Enter command (ADD, SEARCH, EXIT): EXIT
 Goodbye!
+
+
 
