@@ -13,10 +13,10 @@ int main()
 	while (true)
 	{
 		std::cout << "Enter a command (ADD, SEARCH, EXIT): ";
-		if (!std::getline(std::cin, command))  // si EOF ou erreur
+		if (!std::getline(std::cin, command))
 		{
 			std::cout << "\nGoodbye!\n";
-			break ;  // sortir de la boucle
+			break ;
 		}
 
 		if (command == "ADD")

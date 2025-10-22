@@ -14,7 +14,6 @@ void PhoneBook::addContact()
     int index = count % 8;
     std::string input;
 
-    // --- Boucle pour chaque champ afin d'éviter vide ---
     do {
         std::cout << "Enter first name: ";
         std::getline(std::cin, input);
@@ -49,6 +48,7 @@ void PhoneBook::addContact()
     std::cout << "Contact added successfully!\n";
 }
 
+// Aficher toute les Contacts
 void PhoneBook::displayAllContacts()
 {
     std::cout << std::setw(10) << "INDEX" << "|"
@@ -67,7 +67,7 @@ void PhoneBook::displayAllContacts()
     {
         std::cout << std::setw(10) << i + 1 << "|";
 
-        // fonction pour tronquer à 10 caractères et ajouter '.' si nécessaire
+        // pour '.'
         std::string fn = contacts[i].getFirstName();
         if (fn.length() > 10)
             fn = fn.substr(0, 9) + ".";
@@ -86,16 +86,15 @@ void PhoneBook::displayAllContacts()
     }
 }
 
-// --- Afficher un contact spécifique ---
+// --- Afficher un contact presice ---
 void PhoneBook::displayContact(int index)
 {
     int size;
+
     if (count > 8)
         size = 8;
     else
         size = count;
-
-    // --- Boucle tant que l'index est invalide ---
     while (index < 1 || index > size)
     {
         std::cout << "Invalid index, please try again: ";
@@ -104,8 +103,7 @@ void PhoneBook::displayContact(int index)
         if (indexStr.empty()) continue;
         index = std::atoi(indexStr.c_str());
     }
-
-    index--; // ajustement pour tableau 0-based
+    index--;// la base howa 0 
     std::cout << "First Name: " << contacts[index].getFirstName() << std::endl;
     std::cout << "Last Name: " << contacts[index].getLastName() << std::endl;
     std::cout << "Nickname: " << contacts[index].getNickName() << std::endl;
