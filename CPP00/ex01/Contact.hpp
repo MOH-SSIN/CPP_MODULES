@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:25:53 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/23 10:05:32 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/24 12:59:37 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,4 +36,4 @@ class Contact
         void setPhoneNumber(std::string phoneNumber);
         void setDarkestSecret(std::string darkestSecret);
 };
-#endif
+#endif 
