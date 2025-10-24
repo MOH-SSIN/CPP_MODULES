@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:25:59 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/22 16:26:01 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/24 12:36:59 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,13 @@ int main()
 
 	while (true)
 	{
-		std::cout << "Enter a command (ADD, SEARCH, EXIT): ";
+		if (!std::cin.fail())
+			std::cout << "Enter a command (ADD, SEARCH, EXIT): ";
 		if (!std::getline(std::cin, command))
 		{
 			std::cout << "\nGoodbye!\n";
 			break ;
 		}
-
 		if (command == "ADD")
 		{
 			phoneBook.addContact();
@@ -40,10 +40,11 @@ int main()
 			phoneBook.displayAllContacts();
 
 			std::cout << "Enter the index of the contact: ";
-			std::string indexStr;
-			if (!std::getline(std::cin, indexStr)) break;
+			std::string index_str;
+			if (!std::getline(std::cin, index_str))
+				break;
 
-			int index = std::atoi(indexStr.c_str());
+			int index = std::atoi(index_str.c_str());
 			phoneBook.displayContact(index);
 		}
 		else if (command == "EXIT")
@@ -59,12 +60,3 @@ int main()
     return (0);
 }
 
-
-/*
-	1) Ctrl+D envoie un EOF (fin de fichier) à std::cin.
-	2️) Quand std::getline(std::cin, command) reçoit un EOF, 
-		il ne met pas fin à la boucle, il laisse command vide 
-		et la boucle continue à tourner.
-	3️) Donc ton programme répète "Unknown command! Please use ADD,
-		SEARCH or EXIT" en boucle infinie.
-*/

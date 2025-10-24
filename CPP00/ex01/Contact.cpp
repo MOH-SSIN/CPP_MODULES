@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:25:18 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/22 16:25:21 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/23 10:08:13 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,25 +41,25 @@ void Contact::setDarkestSecret(std::string darkestSecret)
 // --- Getters ---
 std::string Contact::getFirstName()
 {
-    return FirstName;
+    return (FirstName);
 }
 
 std::string Contact::getLastName()
 {
-    return LastName;
+    return (LastName);
 }
 
 std::string Contact::getNickName()
 {
-    return NickName;
+    return (NickName);
 }
 
 std::string Contact::getPhoneNumber()
 {
-    return PhoneNumber;
+    return (PhoneNumber);
 }
 
 std::string Contact::getDarkestSecret()
 {
-    return DarkestSecret;
+    return (DarkestSecret);
 }
