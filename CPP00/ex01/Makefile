@@ -6,7 +6,7 @@
 #    By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/22 16:26:03 by mez-zahi          #+#    #+#              #
-#    Updated: 2025/10/25 15:36:31 by mez-zahi         ###   ########.fr        #
+#    Updated: 2025/10/25 15:46:20 by mez-zahi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,7 +25,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CPP) $(CPPFLAGS) -o $(NAME) $(OBJS)
 
-%.o: %.cpp
+%.o: %.cpp PhoneBook.hpp Contact.hpp
 	$(CPP) $(CPPFLAGS) -c $< -o $@
 
 clean:
