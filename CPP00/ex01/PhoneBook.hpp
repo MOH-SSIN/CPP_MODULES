@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:26:12 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/22 16:26:14 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/25 15:37:45 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define PHONEBOOK_HPP
 
 # include <iostream>
-# include <iomanip>   // pour std::setw()
+# include <iomanip>
 # include "Contact.hpp"
 
 class PhoneBook
@@ -26,7 +26,7 @@ class PhoneBook
         PhoneBook();
         void addContact();
         void displayAllContacts(); 
-        void displayContact(int index);// precis
+        void displayContact(int index);
 };
 
 #endif

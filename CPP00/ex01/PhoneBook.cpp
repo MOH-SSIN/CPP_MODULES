@@ -6,16 +6,16 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:26:08 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/24 12:59:19 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/25 15:37:33 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PhoneBook.hpp"
 #include <iostream>
-#include <iomanip>  // pour std::setw
+#include <iomanip>
 
 // --- Constructeur ---
-PhoneBook::PhoneBook()
+PhoneBook::PhoneBook()//peu faire liste d’initialisation
 {
     count = 0;
 }
@@ -76,13 +76,12 @@ void	print_tabl_col()
     std::cout << "---------------------------------------------\n";
 }
 
-// Aficher toute les Contacts
+// --- Afficher toute les contacts ---
 void PhoneBook::displayAllContacts()
 {
     int     size;
     int     i;
 
-	// std::cout << "cont = " << count;
 	print_tabl_col();
 	
     if (count > 8)
@@ -117,6 +116,7 @@ void PhoneBook::displayAllContacts()
 void PhoneBook::displayContact(int index)
 {
     int size;
+    std::string index_str;
 
     if (count > 8)
         size = 8;
@@ -125,16 +125,16 @@ void PhoneBook::displayContact(int index)
     while (index < 1 || index > size)
     {
         std::cout << "Invalid index, please try again: ";
-        std::string indexStr;
-        std::getline(std::cin, indexStr);
-        if (indexStr.empty()) continue;
-        index = std::atoi(indexStr.c_str());
+        if (!std::getline(std::cin, index_str))
+            return ;
+        if (index_str.empty())
+            continue;
+        index = std::atoi(index_str.c_str());
     }
-    index--;// la base howa 0 
+    index--;
     std::cout << "First Name: " << contacts[index].getFirstName() << std::endl;
     std::cout << "Last Name: " << contacts[index].getLastName() << std::endl;
     std::cout << "Nickname: " << contacts[index].getNickName() << std::endl;
     std::cout << "Phone Number: " << contacts[index].getPhoneNumber() << std::endl;
     std::cout << "Darkest Secret: " << contacts[index].getDarkestSecret() << std::endl;
 }
-
