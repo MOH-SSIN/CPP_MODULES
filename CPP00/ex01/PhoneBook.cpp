@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:26:08 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/28 18:57:30 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/28 19:56:00 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,40 +51,46 @@ void PhoneBook::addContact()
 
 	index = count % 8;
     std::string input;
+    std::string chek_space;
 
     do {
         std::cout << "Enter first name: ";
         if (!std::getline(std::cin, input))
             return;
-    } while (input.empty());
+        chek_space = trim(input);
+    } while (input.empty() || chek_space.empty());
     contacts[index].setFirstName(input);
 
     do {
         std::cout << "Enter last name: ";
         if (!std::getline(std::cin, input))
             return;
-    } while (input.empty());
+        chek_space = trim(input);
+    } while (input.empty() || chek_space.empty());
     contacts[index].setLastName(input);
 
     do {
         std::cout << "Enter nickname: ";
         if (!std::getline(std::cin, input))
             return;
-    } while (input.empty());
+        chek_space = trim(input);
+    } while (input.empty() || chek_space.empty());
     contacts[index].setNickName(input);
 
     do {
         std::cout << "Enter phone number: ";
         if (!std::getline(std::cin, input))
             return;
-    } while (input.empty());
+        chek_space = trim(input);
+    } while (input.empty() || chek_space.empty());// j'ai ajouter cete ligne !!
     contacts[index].setPhoneNumber(input);
 
     do {
         std::cout << "Enter darkest secret: ";
         if (!std::getline(std::cin, input))
             return;
-    } while (input.empty());
+        chek_space = trim(input);
+    } while (input.empty() || chek_space.empty());
     contacts[index].setDarkestSecret(input);
 
     count++; 
