@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:26:08 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/25 15:37:33 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/28 18:57:30 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,30 @@
 PhoneBook::PhoneBook()//peu faire liste d’initialisation
 {
     count = 0;
+}
+
+//ignoree les espace et tabilation 
+std::string trim(const std::string &s)
+{
+    // Trim debut o7ta fin
+    size_t start = 0;
+    while (start < s.size() && std::isspace(static_cast<unsigned char>(s[start])))
+        start++;
+    if (start == s.size())
+        return "";
+
+    size_t end = s.size() - 1;
+    while (end > start && std::isspace(static_cast<unsigned char>(s[end])))
+        end--;
+
+    std::string tmp = s.substr(start, end - start + 1);
+
+    // Remplacer tab par espace
+    for (size_t i = 0; i < tmp.size(); ++i)
+        if (tmp[i] == '\t')
+            tmp[i] = ' ';
+
+    return tmp;
 }
 
 // --- Ajouter un contact ---
@@ -79,36 +103,28 @@ void	print_tabl_col()
 // --- Afficher toute les contacts ---
 void PhoneBook::displayAllContacts()
 {
-    int     size;
-    int     i;
+    int size = (count > 8) ? 8 : count;
+    print_tabl_col();
 
-	print_tabl_col();
-	
-    if (count > 8)
-        size = 8;
-    else
-        size = count;
-    i = 0;
-    while (i < size)
+    for (int i = 0; i < size; i++)
     {
         std::cout << std::setw(10) << i + 1 << "|";
-        
-        std::string fn = contacts[i].getFirstName();
+
+        // copie temporaire et trim pour le tableau seulement
+        std::string fn = trim(contacts[i].getFirstName());
+        std::string ln = trim(contacts[i].getLastName());
+        std::string nn = trim(contacts[i].getNickName());
+
         if (fn.length() > 10)
             fn = fn.substr(0, 9) + ".";
-
-        std::string ln = contacts[i].getLastName();
         if (ln.length() > 10)
             ln = ln.substr(0, 9) + ".";
-
-        std::string nn = contacts[i].getNickName();
         if (nn.length() > 10)
             nn = nn.substr(0, 9) + ".";
 
         std::cout << std::setw(10) << fn << "|"
                   << std::setw(10) << ln << "|"
-                  << std::setw(10) << nn << "|"<< std::endl;
-		i++;
+                  << std::setw(10) << nn << "|\n";
     }
 }
 
