@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 10:41:29 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/29 15:40:28 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/29 15:47:59 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,8 @@ int Account::getNbWithdrawals(void)
 //--> attention je dois comdpre cette chose nedetile ok  
 void Account::_displayTimestamp(void)
 {
+    char buff[50];
     std::time_t now = std::time(NULL);
-    char buff[70];
     std::tm *timeInfo;
     timeInfo = std::localtime(&now);
     std::strftime(buff, sizeof(buff), "%Y%m%d_%H%M%S", timeInfo);
