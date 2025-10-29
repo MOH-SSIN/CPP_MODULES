@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 10:41:29 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/29 15:47:59 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/29 16:01:58 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int Account::getNbWithdrawals(void)
     return (_totalNbWithdrawals);
 }
 
-//--> attention je dois comdpre cette chose nedetile ok  
+//--> exmple : [19920104_091532] 
 void Account::_displayTimestamp(void)
 {
     char buff[50];
