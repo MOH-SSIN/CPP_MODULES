@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:26:08 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/28 19:56:00 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/29 13:13:03 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,7 +138,7 @@ void PhoneBook::displayAllContacts()
 void PhoneBook::displayContact(int index)
 {
     int size;
-    std::string index_str;
+    std::string indexStr;
 
     if (count > 8)
         size = 8;
@@ -147,11 +147,11 @@ void PhoneBook::displayContact(int index)
     while (index < 1 || index > size)
     {
         std::cout << "Invalid index, please try again: ";
-        if (!std::getline(std::cin, index_str))
+        if (!std::getline(std::cin, indexStr))
             return ;
-        if (index_str.empty())
+        if (indexStr.empty())
             continue;
-        index = std::atoi(index_str.c_str());
+        index = std::atoi(indexStr.c_str());
     }
     index--;
     std::cout << "First Name: " << contacts[index].getFirstName() << std::endl;

@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:25:59 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/25 15:34:51 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/29 13:12:20 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int main()
 {
     PhoneBook	phoneBook; 
     std::string	command;
-	std::string	index_str;
+	std::string	indexStr;
 	int			index;
 	
     std::cout << "Welcome to your awesome PhoneBook!\n";
@@ -41,9 +41,9 @@ int main()
 			phoneBook.displayAllContacts();
 
 			std::cout << "Enter the index of the contact: ";
-			if (!std::getline(std::cin, index_str))
+			if (!std::getline(std::cin, indexStr))
 				break;
-			index = std::atoi(index_str.c_str());
+			index = std::atoi(indexStr.c_str());
 			phoneBook.displayContact(index);
 		}
 		else if (command == "EXIT")
