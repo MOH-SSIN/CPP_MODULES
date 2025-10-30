@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:26:08 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/30 11:21:25 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/30 14:52:27 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ std::string trim(const std::string &s)
 {
     size_t start = 0;
 
-    // Trim debut o7ta fin
     while (start < s.size() && std::isspace(static_cast<unsigned char>(s[start])))
         start++;
     if (start == s.size())
@@ -37,7 +36,6 @@ std::string trim(const std::string &s)
 
     std::string tmp = s.substr(start, end - start + 1);
 
-    // Remplacer tab par espace
     for (size_t i = 0; i < tmp.size(); ++i)
         if (tmp[i] == '\t')
             tmp[i] = ' ';
