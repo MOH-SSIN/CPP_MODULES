@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:26:08 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/29 13:13:03 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:21:25 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <iomanip>
 
 // --- Constructeur ---
-PhoneBook::PhoneBook()//peu faire liste d’initialisation
+PhoneBook::PhoneBook()
 {
     count = 0;
 }
@@ -23,8 +23,9 @@ PhoneBook::PhoneBook()//peu faire liste d’initialisation
 //ignoree les espace et tabilation 
 std::string trim(const std::string &s)
 {
-    // Trim debut o7ta fin
     size_t start = 0;
+
+    // Trim debut o7ta fin
     while (start < s.size() && std::isspace(static_cast<unsigned char>(s[start])))
         start++;
     if (start == s.size())
@@ -82,7 +83,7 @@ void PhoneBook::addContact()
         if (!std::getline(std::cin, input))
             return;
         chek_space = trim(input);
-    } while (input.empty() || chek_space.empty());// j'ai ajouter cete ligne !!
+    } while (input.empty() || chek_space.empty());
     contacts[index].setPhoneNumber(input);
 
     do {
