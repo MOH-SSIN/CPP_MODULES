@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:26:08 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/30 14:52:27 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/30 15:27:54 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,6 @@ void PhoneBook::displayAllContacts()
     {
         std::cout << std::setw(10) << i + 1 << "|";
 
-        // copie temporaire et trim pour le tableau seulement
         std::string fn = trim(contacts[i].getFirstName());
         std::string ln = trim(contacts[i].getLastName());
         std::string nn = trim(contacts[i].getNickName());
@@ -146,6 +145,11 @@ void PhoneBook::displayContact(int index)
     while (index < 1 || index > size)
     {
         std::cout << "Invalid index, please try again: ";
+        if (count == 0)
+        {
+            std::cout << "\nThe concatenation array is empty.\n";
+            return ;
+        }
         if (!std::getline(std::cin, indexStr))
             return ;
         if (indexStr.empty())
