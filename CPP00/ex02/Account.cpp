@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 10:41:29 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/29 16:01:58 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:22:56 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ int Account::getNbAccounts()
 {
     return _nbAccounts;
 }
+
 int Account::getTotalAmount(void)
 {
     return _totalAmount;
@@ -39,7 +40,6 @@ int Account::getNbWithdrawals(void)
     return (_totalNbWithdrawals);
 }
 
-//--> exmple : [19920104_091532] 
 void Account::_displayTimestamp(void)
 {
     char buff[50];
@@ -50,7 +50,7 @@ void Account::_displayTimestamp(void)
     std::cout << "[" << buff << "]";
 }
 
-void Account::displayStatus(void) const//yes
+void Account::displayStatus(void) const
 {
     // [19920104_091532] index:0;amount:42;deposits:0;withdrawals:0
     _displayTimestamp();
@@ -121,15 +121,11 @@ void Account::displayAccountsInfos(void)
 
 Account::Account(int initial_deposit)
 {
-    // les varible dyale chque compte
     _accountIndex = _nbAccounts++;
     _amount = initial_deposit;
     _nbDeposits = 0;
     _nbWithdrawals = 0;
-    
-    //static champ
     _totalAmount += initial_deposit;
-    
     _displayTimestamp();
     std::cout << " index:" << _accountIndex << ";"
               << "amount:" << _amount << ";"
@@ -144,12 +140,3 @@ Account::~Account()
               << "amount:" << _amount << ";"
               << "closed" << std::endl;
 }
-
-
-
-/*
---> _displayTimestamp (dans chat ok)
--> dans chat : Explication vector c++
-ecirer :"std::time_t est un type entier spécial (souvent long) utilisé pour stocker le nombre de secondes écoulées depuis le 1er janvier 1970 à 00:00:00 UTC (c’est l’époque Unix)."
-
-*/
