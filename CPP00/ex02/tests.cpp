@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 10:41:48 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/29 15:35:45 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:04:21 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,11 +50,8 @@ int		main( void ) {
 	ints_t::iterator	wit_begin	= withdrawals.begin();
 	ints_t::iterator	wit_end		= withdrawals.end();
 
-	std::cout << "c\n";
 	Account::displayAccountsInfos();
-	std::cout << "---------------------\n";
-	std::for_each( acc_begin, acc_end, std::mem_fun_ref( &Account::displayStatus ) );
-	std::cout << "---------------------\n";
+	std::for_each( acc_begin, acc_end, std::mem_fun_ref( &Account::displayStatus ) );	
 
 	for ( acc_int_t it( acc_begin, dep_begin );
 		  it.first != acc_end && it.second != dep_end;
@@ -62,25 +59,19 @@ int		main( void ) {
 
 		(*(it.first)).makeDeposit( *(it.second) );
 	}
-
-	std::cout << "---------------------\n";
-	Account::displayAccountsInfos();
-	std::cout << "---------------------\n";
-	std::for_each( acc_begin, acc_end, std::mem_fun_ref( &Account::displayStatus ) );
-	std::cout << "---------------------\n";
+	
+	Account::displayAccountsInfos();	
+	std::for_each( acc_begin, acc_end, std::mem_fun_ref( &Account::displayStatus ) );	
 
 	for ( acc_int_t it( acc_begin, wit_begin );
 		  it.first != acc_end && it.second != wit_end;
 		  ++(it.first), ++(it.second) ) {
 
 		(*(it.first)).makeWithdrawal( *(it.second) );
-	}
-	std::cout << "---------------------\n";
+	}	
 
-	Account::displayAccountsInfos();
-	std::cout << "---------------------\n";
-	std::for_each( acc_begin, acc_end, std::mem_fun_ref( &Account::displayStatus ) );
-	std::cout << "---------------------\n";
+	Account::displayAccountsInfos();	
+	std::for_each( acc_begin, acc_end, std::mem_fun_ref( &Account::displayStatus ) );	
 
 	return 0;
 }
