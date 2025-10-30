@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 10:41:29 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/30 11:22:56 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/10/30 15:28:39 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,6 +108,16 @@ bool Account::makeWithdrawal(int withdrawal)
     return (false);
 }
 
+int Account::checkAmount(void) const
+{
+    //    [19920104_091532] index:0;amount:47;deposits:1;withdrawals:0
+    _displayTimestamp();
+    std::cout << " index:" << _accountIndex << ";"
+              << "amount:" << _amount << ";"
+              << "deposits:" << _nbDeposits << ";"
+              << "withdrawals:" << _nbWithdrawals << std::endl;
+    return _amount;
+}
 
 void Account::displayAccountsInfos(void)
 {
