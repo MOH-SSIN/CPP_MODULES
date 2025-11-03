@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:25:59 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/29 13:12:20 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/11/03 12:18:11 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,12 @@ int main()
 			std::cout << "Enter the index of the contact: ";
 			if (!std::getline(std::cin, indexStr))
 				break;
-			index = std::atoi(indexStr.c_str());
+			//protection
+			if (indexStr.length() == 1 && std::isdigit(indexStr[0]))
+            	index = std::atoi(indexStr.c_str());
+        	else
+            	index = -1;
+			
 			phoneBook.displayContact(index);
 		}
 		else if (command == "EXIT")

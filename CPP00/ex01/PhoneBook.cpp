@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:26:08 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/30 15:27:54 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/11/03 12:50:03 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,24 @@ std::string trim(const std::string &s)
     return tmp;
 }
 
+bool    chek_isprint(std::string    input)
+{
+    size_t     i;
+
+    i = 0;
+    while (i < input.length())
+    {
+        if (!std::isprint(input[i]))
+            return (false);
+        i++;
+    }
+    return (true);
+}
+
 // --- Ajouter un contact ---
 void PhoneBook::addContact()
 {
-    int	index;
+    int     index;
 
 	index = count % 8;
     std::string input;
@@ -57,7 +71,7 @@ void PhoneBook::addContact()
         if (!std::getline(std::cin, input))
             return;
         chek_space = trim(input);
-    } while (input.empty() || chek_space.empty());
+    } while (input.empty() || !chek_isprint(input) || chek_space.empty());
     contacts[index].setFirstName(input);
 
     do {
@@ -65,7 +79,7 @@ void PhoneBook::addContact()
         if (!std::getline(std::cin, input))
             return;
         chek_space = trim(input);
-    } while (input.empty() || chek_space.empty());
+    } while (input.empty() || !chek_isprint(input) || chek_space.empty());
     contacts[index].setLastName(input);
 
     do {
@@ -73,7 +87,7 @@ void PhoneBook::addContact()
         if (!std::getline(std::cin, input))
             return;
         chek_space = trim(input);
-    } while (input.empty() || chek_space.empty());
+    } while (input.empty() || !chek_isprint(input) || chek_space.empty());
     contacts[index].setNickName(input);
 
     do {
@@ -81,7 +95,7 @@ void PhoneBook::addContact()
         if (!std::getline(std::cin, input))
             return;
         chek_space = trim(input);
-    } while (input.empty() || chek_space.empty());
+    } while (input.empty() || !chek_isprint(input) || chek_space.empty());
     contacts[index].setPhoneNumber(input);
 
     do {
@@ -89,7 +103,7 @@ void PhoneBook::addContact()
         if (!std::getline(std::cin, input))
             return;
         chek_space = trim(input);
-    } while (input.empty() || chek_space.empty());
+    } while (input.empty() || !chek_isprint(input) || chek_space.empty());
     contacts[index].setDarkestSecret(input);
 
     count++; 
@@ -108,7 +122,12 @@ void	print_tabl_col()
 // --- Afficher toute les contacts ---
 void PhoneBook::displayAllContacts()
 {
-    int size = (count > 8) ? 8 : count;
+    int size;
+    if (count > 8)
+        size = 8;
+    else
+        size = count;
+    
     print_tabl_col();
 
     for (int i = 0; i < size; i++)
@@ -154,7 +173,11 @@ void PhoneBook::displayContact(int index)
             return ;
         if (indexStr.empty())
             continue;
-        index = std::atoi(indexStr.c_str());
+        //une protection
+        if (indexStr.length() == 1 && std::isdigit(indexStr[0]))
+            index = std::atoi(indexStr.c_str());
+        else
+            index = -1;
     }
     index--;
     std::cout << "First Name: " << contacts[index].getFirstName() << std::endl;

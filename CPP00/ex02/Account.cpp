@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 10:41:29 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/30 15:28:39 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/11/03 13:37:57 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,7 @@ bool Account::makeWithdrawal(int withdrawal)
     int tmp = _amount;
     if (withdrawal > 0 && withdrawal <= _amount)
     {
+        //[19920104_091532] index:1;p_amount:819;withdrawal:34;amount:785;nb_withdrawals:1
         _amount -= withdrawal;
         _totalAmount -= withdrawal;
         _nbWithdrawals++;
@@ -101,6 +102,7 @@ bool Account::makeWithdrawal(int withdrawal)
     }
     else
     {
+        //[19920104_091532] index:0;p_amount:47;withdrawal:refused
         std::cout << " index:" << _accountIndex << ";"
                   << "p_amount:" << tmp << ";"
                   << "withdrawal:" << "refused" << std::endl;
