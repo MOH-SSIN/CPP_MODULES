@@ -6,26 +6,22 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 12:18:22 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/31 12:54:36 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/11/07 10:29:17 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Zombie.hpp"
 
-void    f(void)
-{
-    system("leaks Zombie");
-}
-
 int main(void)
 {
-	atexit(f);
     int			N;
 	int			i;
 	std::string	name;
 	Zombie		*cur;
 	
 	N = 3;
+	if (N < 0)
+		return (1);//ici
 	name = "mez-zahi";
 	cur = ZombieHorde(N, name);
 	i = 0;
@@ -36,7 +32,6 @@ int main(void)
 		i++;
 	}
 	std::cout << "------------------------------" << std::endl;
-	delete []cur;// une fois suprimer cette ligne aucun appel de ~zombie 
-	std::cout << "------------------------------" << std::endl;//suprime !!
+	delete []cur;
 	return (0);
 }

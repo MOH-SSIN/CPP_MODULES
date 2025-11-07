@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 10:52:49 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/10/31 11:01:22 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/11/07 10:21:02 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,4 +16,3 @@ Zombie  *newZombie(std::string name)
 {
     return (new Zombie(name));
 }
-

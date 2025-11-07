@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 16:59:30 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/11/01 12:24:35 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/11/07 10:33:58 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,8 @@
 #include "HumanA.hpp"
 #include "HumanB.hpp"
 
-void	f()
-{
-	system("leaks WEAPON");
-}
-
-
 int main()
 {
-	atexit(f);
     {
 		Weapon club = Weapon("crude spiked club");
 		HumanA bob("Bob", club);
@@ -42,7 +35,7 @@ int main()
 		HumanB Mohcine("Mohcine", club);
 		club.setType("hajra");
 		Mohcine.attack();
-		club.setType("b3saaa");
+		club.setType("3saaa");
 		Mohcine.attack();
 	}
 	return 0;
