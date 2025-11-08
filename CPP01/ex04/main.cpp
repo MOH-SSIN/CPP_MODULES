@@ -6,14 +6,14 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 13:01:17 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/11/08 11:34:15 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/11/08 16:01:51 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <fstream>
 
-int main(int argc, char **argv)//ici
+int main(int argc, char **argv)
 {
     std::fstream    file;
     std::string     result;
