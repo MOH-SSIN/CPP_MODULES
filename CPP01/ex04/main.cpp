@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 13:01:17 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/11/07 11:38:28 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/11/08 11:34:15 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,8 @@
 
 int main(int argc, char **argv)//ici
 {
-    std::fstream file;
+    std::fstream    file;
+    std::string     result;
 
     if (argc != 4)
     {
@@ -30,14 +31,8 @@ int main(int argc, char **argv)//ici
         std::cerr << "Error opening file." << std::endl;
         return (1);
     }
+    std::getline(file, result, '\0');
 
-    std::string line;
-    std::string result;
-
-    while (std::getline(file, line))
-        result += line + "\n";
-
-    file.close();
 
     std::string newResult;
     std::string found = argv[2];
@@ -59,6 +54,7 @@ int main(int argc, char **argv)//ici
     }
     newResult += result.substr(pos);
 
+    file.close();
     std::string newName = std::string(argv[1]) + ".replace";
     file.open(newName, std::fstream::out | std::fstream::trunc);
 
