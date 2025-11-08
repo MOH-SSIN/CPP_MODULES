@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 12:18:22 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/11/07 10:29:17 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/11/08 16:01:45 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ int main(void)
 	Zombie		*cur;
 	
 	N = 3;
-	if (N < 0)
-		return (1);//ici
+	if (N <= 0)
+		return (1);
 	name = "mez-zahi";
 	cur = ZombieHorde(N, name);
 	i = 0;
