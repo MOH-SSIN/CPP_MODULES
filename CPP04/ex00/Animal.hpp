@@ -6,51 +6,37 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 15:11:25 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/04 16:37:01 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/04 21:24:30 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Animal.hpp"
+#ifndef ANIMAL_HPP
+#define ANIMAL_HPP
 
-//1
-Animal::Animal() : type("Animal")
+#include <iostream>
+#include <string>
+
+
+class Animal
 {
-    std::cout << "Default constructor of Animal called" << std::endl;
-}
+    protected:
+        std::string type;
 
-Animal::Animal(const Animal &other)
-{
-    this->type = other.type;
-}
+    public:
+        //1
+        Animal();
+        Animal(const Animal &other);
+        Animal &operator=(const Animal &other);
+        virtual ~Animal();
 
-Animal &Animal::operator=(const Animal &other)
-{
-    if (this != &other)
-        return (*this);
-    this->type = other.type;
-    return (*this);
-}
+        //2
+        Animal(std::string type);
 
-Animal::~Animal()
-{
-    std::cout << "Destructor of animal is called" << std::endl;
-}
+        //3
+        std::string getType() const;
 
-//2
-Animal::Animal(std::string name) : type(name)
-{
-    std::cout << "Animal constructor with parameters has been called" << std::endl;
-}
+        //4
+        virtual void makeSound() const;
+};
 
-//3
-std::string Animal::getType() const
-{
-    return (this->type);
-
-}
-
-//4
-void Animal::makeSound() const
-{
-    std::cout << "This is a new message" << std::endl;
-}
+#endif
