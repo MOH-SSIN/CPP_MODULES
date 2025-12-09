@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 15:18:10 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/05 12:29:23 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/09 12:45:52 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ Cat::Cat() : Animal("Cat")
 
 Cat::Cat(const Cat &other) : Animal(other)
 {
-    this->type = other.type;
     std::cout << "[Cat] Copy constructor called" << std::endl;
 }
 

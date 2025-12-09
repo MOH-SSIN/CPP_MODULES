@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 15:17:29 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/04 21:35:37 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/09 13:37:31 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ class Dog : public Animal
         
         //2
         void makeSound() const;
+
+        std::string getType() const;
 };
 
 #endif

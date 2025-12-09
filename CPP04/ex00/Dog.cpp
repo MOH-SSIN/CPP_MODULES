@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 15:17:31 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/05 12:34:40 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/09 13:39:31 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ Dog::Dog() : Animal("Dog")
 
 Dog::Dog(const Dog &other) : Animal(other)
 {
-    this->type = other.type;
     std::cout << "[Dog] Copy constructor called" << std::endl;
 }
 

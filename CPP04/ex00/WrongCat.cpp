@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 21:18:06 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/05 15:22:31 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/09 12:51:30 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ WrongCat::WrongCat() : WrongAnimal("WrongCat")
 
 WrongCat::WrongCat(const WrongCat &other) : WrongAnimal(other)
 {
-    this->type = other.type;
     std::cout << "[WrongCat] Copy constructor called" << std::endl;
 }
 
