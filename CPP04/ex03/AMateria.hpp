@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 13:04:22 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/11 18:38:05 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/11 18:51:04 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 #include <iostream>
 #include "ICharacter.hpp"
 
-// class ICharacter;
+class ICharacter;
 
 class AMateria
 {
