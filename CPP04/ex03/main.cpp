@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 13:04:14 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/11 20:01:55 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/13 15:18:12 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,14 @@
 #include "Ice.hpp"
 #include "Character.hpp"
 
-void f()
-{
-    system ("leaks Ex03");
-}
+// void f()
+// {
+//     system ("leaks Ex03");
+// }
 
 int main(void)
 {
-    atexit (f);
+    // atexit (f);
 
     // 1. Creer l'USINE de Materias
     IMateriaSource* usine = new MateriaSource();

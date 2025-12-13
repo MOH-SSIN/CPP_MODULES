@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 15:11:33 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/09 12:56:32 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/13 13:01:02 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int main()
         std::cout << "=== Creating Animals ===\n";
         Animal* animals[size];
 
-        // Moitié Dogs, moitié Cats
+        // Moitie Dogs, moitie Cats
         for (int i = 0; i < size; i++)
         {
             if (i < size / 2)

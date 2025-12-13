@@ -2,6 +2,17 @@
 #include <string>
 
 
+class A {
+public:
+    virtual ~A() = 0;
+    virtual void f() = 0;
+};
+void A::f()
+{
+    std::cout << "A::f par défaut\n";
+}
+A::~A() {}
+
 int main(void)
 {
     int a = 10;

@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 11:42:33 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/09 11:56:18 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/13 12:59:07 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ Brain &Brain::operator=(const Brain &other)
         for (int i = 0; i < 100; i++)
             ideas[i] = other.ideas[i];
     }
-    return *this;
+    return (*this);
 }
 
 Brain::~Brain()

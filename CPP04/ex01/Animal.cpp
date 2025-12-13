@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 15:11:27 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/05 12:34:52 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/13 12:56:49 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ Animal::Animal(std::string name) : type(name)
 //3
 std::string Animal::getType() const
 {
-    return this->type;
+    return (this->type);
 }
 
 //4

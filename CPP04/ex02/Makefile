@@ -6,13 +6,13 @@
 #    By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/04 15:11:42 by mez-zahi          #+#    #+#              #
-#    Updated: 2025/12/09 11:42:16 by mez-zahi         ###   ########.fr        #
+#    Updated: 2025/12/13 15:16:02 by mez-zahi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = Ex02
 
-FLAGS = c++  -Wall -Wextra -Werror -std=c++98  #-fsanitize=address -g
+FLAGS = c++  -Wall -Wextra -Werror -std=c++98
 
 
 SRC = main.cpp Animal.cpp Dog.cpp Cat.cpp WrongCat.cpp WrongAnimal.cpp Brain.cpp

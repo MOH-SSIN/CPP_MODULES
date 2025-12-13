@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 15:11:33 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/09 13:40:00 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/13 12:55:04 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int main()
     std::cout << std::endl;
 
     wrongAnimal->makeSound();
-    wrongCat->makeSound();  // ⚠️ Pas virtual -> affiche WrongAnimal sound si virtual absent
+    wrongCat->makeSound();  // attention !
 
     std::cout << std::endl;
     
