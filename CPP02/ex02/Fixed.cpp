@@ -1,4 +1,5 @@
 #include "Fixed.hpp"
+#include <random>
 
 const int Fixed::_fractionalBits = 8;
 
@@ -7,7 +8,7 @@ Fixed::Fixed(): _value(0){}
 
 Fixed::Fixed(const int value) : _value(value << _fractionalBits) {}
 
-Fixed::Fixed(const float _floatingPoint) : _value(std::roundf(_floatingPoint * (1 << _fractionalBits))){}
+Fixed::Fixed(const float _floatingPoint) : _value(roundf(_floatingPoint * (1 << _fractionalBits))){}
 
 Fixed::Fixed(const Fixed &other)
 {
