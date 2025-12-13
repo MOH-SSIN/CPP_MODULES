@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 13:05:53 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/11 18:17:29 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/13 15:37:24 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,6 @@
 #include "AMateria.hpp"
 
 class AMateria;
-	/*
-		./ICharacter.hpp:26:28: error: unknown type name 'AMateria'
-		virtual void equip(AMateria *m) = 0;            
-	*/
 
 class ICharacter
 {

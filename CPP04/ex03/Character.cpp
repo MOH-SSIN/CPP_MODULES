@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 13:05:55 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/11 18:51:08 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/13 15:40:55 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ Character::~Character()
 };
 
 //2
-Character::Character(std::string name) : name(name), _inventory() {}//_inventory()  cette ecriteur !!
+Character::Character(std::string name) : name(name), _inventory() {}
 
 //3
 std::string const &Character::getName() const

@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 13:05:23 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/11 18:39:24 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/13 15:35:18 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ std::string const &Cure::getType() const
 
 AMateria *Cure::clone() const
 {
-    Cure *m_pInstance = new Cure(*this);//posible reutn direct !!
+    Cure *m_pInstance = new Cure(*this);
     return (m_pInstance);
 }
 
