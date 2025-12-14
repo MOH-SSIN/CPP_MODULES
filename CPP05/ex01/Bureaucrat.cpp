@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 12:33:23 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/14 18:35:38 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/14 20:32:14 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,5 +98,4 @@ void Bureaucrat::signForm(Form &other)
         std::cout << name << " couldn't sign " << other.getName()
                 << " because " << e.what() << std::endl;
     }
-    //<bureaucrat> couldn’t sign <form> because <reason>.
 }
