@@ -14,9 +14,9 @@ NAME = Ex02
 
 FLAGS = c++ -Wextra -Wall -Werror -std=c++98
 
-SRC = Bureaucrat.cpp AForm.cpp main.cpp
+SRC = main.cpp AForm.cpp Bureaucrat.cpp PresidentialPardonForm.cpp RobotomyRequestForm.cpp ShrubberyCreationForm.cpp
 
-HEADER = Bureaucrat.hpp AForm.hpp
+HEADER = AForm.hpp Bureaucrat.hpp PresidentialPardonForm.hpp RobotomyRequestForm.hpp ShrubberyCreationForm.hpp
 
 OBJ=$(SRC:.cpp=.o)
 

@@ -99,3 +99,17 @@ void Bureaucrat::signForm(AForm &other)
                 << " because " << e.what() << std::endl;
     }
 }
+
+//8
+void Bureaucrat::executeForm(AForm const &form)
+{
+    try
+    {
+        form.execute(*this);
+        std::cout << this->getName() << " executed " << form.getName() << "\n";
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << this->getName() << " couldn't execute " << form.getName() << ": " << e.what() << "\n";
+    }
+}

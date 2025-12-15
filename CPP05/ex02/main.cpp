@@ -13,22 +13,30 @@
 
 #include "AForm.hpp"
 #include "Bureaucrat.hpp"
+#include "ShrubberyCreationForm.hpp"
+
 
 int main()
 {
 
-    // try
-    // {
-    //     Bureaucrat Mohcine("Mohcine Ez-zahi", 11);
-    //     Bureaucrat Aziz("Aziz Akhannouch", 30);
+    try
+    {
+        Bureaucrat Mohcine("Mohcine Ez-zahi", 11);
+        std::string target = "HOME";
+        ShrubberyCreationForm S(target);
 
-    //     AForm contract("Contract", 10, 20);
-    //     contract.beSigned(Mohcine);
-    //     Mohcine.signForm(contract);
-    //     Aziz.signForm(contract);
-    // }
-    // catch (const std::exception &e)
-    // {
-    //     std::cout << e.what() << "\n";
-    // }
+        std::cout << Mohcine << std::endl;
+        std::cout << S << std::endl;
+
+        std::cout << "-----------------------------------" << std::endl;
+
+        Mohcine.signForm(S);
+        Mohcine.executeForm(S);
+        
+        std::cout << "-----------------------------------" << std::endl;
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << e.what() << "\n";
+    }
 }

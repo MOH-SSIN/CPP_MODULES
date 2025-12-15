@@ -57,6 +57,9 @@ class Bureaucrat
         
         //7
         void signForm(AForm &other);
+
+        //8
+        void executeForm(AForm const & form);
 };
 
 //6

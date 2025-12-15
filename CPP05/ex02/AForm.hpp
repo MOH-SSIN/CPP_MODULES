@@ -33,7 +33,7 @@ class AForm
         AForm();
         AForm(const AForm &other);
         AForm &operator=(const AForm &other);
-        ~AForm();
+        virtual ~AForm();
           
         //2
         AForm(std::string name, int executeGrade, int signGrade);
@@ -60,6 +60,8 @@ class AForm
         //
         void beSigned(Bureaucrat &other);
         
+        //
+        virtual void execute(Bureaucrat const &executor) const = 0;
 };
 
 //4
