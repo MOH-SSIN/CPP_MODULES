@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 12:33:15 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/14 18:36:56 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/16 18:06:49 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,11 +55,11 @@ class Bureaucrat
                 const char *what() const throw();
         };
         
-        //7
+        //6
         void signForm(Form &other);
 };
 
-//6
+//7
 std::ostream &operator<<(std::ostream &os, const Bureaucrat &obj);
 
 #endif
