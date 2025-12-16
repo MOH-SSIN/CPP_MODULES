@@ -6,13 +6,12 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 12:33:15 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/16 18:06:49 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/16 19:22:35 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BUREAUCRAT_HPP
 #define BUREAUCRAT_HPP
-
 
 #include <iostream>
 #include "Form.hpp"

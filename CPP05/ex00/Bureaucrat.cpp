@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 12:33:23 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/16 17:47:37 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/16 19:19:32 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,7 @@ Bureaucrat &Bureaucrat::operator=(const Bureaucrat &other)
     if (this == &other)
         return (*this);
     this->grade = other.grade;
-
-    return *this;
+    return (*this);
 }
 
 Bureaucrat::~Bureaucrat() {};

@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/16 18:11:16 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/16 18:11:18 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/16 19:44:01 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void ShrubberyCreationForm::execute(const Bureaucrat &other) const
     std::ofstream file(filename);
     if (!file.is_open())
     {
-        std::cerr << "Error: Could not create file " << filename << std::endl;
+        std::cout << "Error: Could not create file " << filename << std::endl;
         return ;
     }
     // Ecrire des arbres ASCII

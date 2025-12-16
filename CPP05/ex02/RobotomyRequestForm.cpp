@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/16 18:11:26 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/16 18:11:28 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/16 19:43:12 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,4 @@ void RobotomyRequestForm::execute(const Bureaucrat &other) const
     {
         std::cout << "Robotomy failed on " << target << "." << std::endl;
     }
-
-    // std::cout << "fonction execute de la class RobotomyRequestForm" << "\n";
 }

@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 12:33:00 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/16 18:02:34 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/16 20:12:07 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,14 @@ int main()
     rrf = someRandomIntern.makeForm("robotomy request", "Bender");
     Bureaucrat Mohcine("Mohcine Ez-zahi", 1);
     std::cout << Mohcine << std::endl;
-    Mohcine.signForm(*rrf);
-    Mohcine.executeForm(*rrf);
-    delete rrf;
+    if (rrf)
+    {
+        Mohcine.signForm(*rrf);
+        Mohcine.executeForm(*rrf);
+        delete rrf;
+    }
+    else
+    {
+        std::cout << "Le formulaire n'a pas été créé, on ne peut rien faire." << std::endl;
+    }
 }
