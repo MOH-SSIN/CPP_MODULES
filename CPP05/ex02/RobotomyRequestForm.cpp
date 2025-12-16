@@ -34,5 +34,18 @@ void RobotomyRequestForm::execute(const Bureaucrat &other) const
     if (other.getGrade() > getExecuteGrade())
         throw(AForm::GradeTooLowException());
     //
-    std::cout << "fonction execute de la class RobotomyRequestForm" << "\n";
+    std::srand(std::time(0));
+    
+    std::cout << "* Brrrrrrr... drilling noises *" << std::endl;
+    
+    if (rand() % 2 == 0)
+    {
+        std::cout << target << " has been robotomized successfully!" << std::endl;
+    }
+    else
+    {
+        std::cout << "Robotomy failed on " << target << "." << std::endl;
+    }
+
+    // std::cout << "fonction execute de la class RobotomyRequestForm" << "\n";
 }

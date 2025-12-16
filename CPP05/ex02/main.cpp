@@ -14,7 +14,7 @@
 #include "AForm.hpp"
 #include "Bureaucrat.hpp"
 #include "ShrubberyCreationForm.hpp"
-
+#include "RobotomyRequestForm.hpp"
 
 int main()
 {
@@ -22,16 +22,21 @@ int main()
     try
     {
         Bureaucrat Mohcine("Mohcine Ez-zahi", 11);
-        std::string target = "HOME";
-        ShrubberyCreationForm S(target);
+        // std::string target = "HOME";
+        std::string target = "MOHCINE";
+        // ShrubberyCreationForm S(target);
+        RobotomyRequestForm R(target);
 
         std::cout << Mohcine << std::endl;
-        std::cout << S << std::endl;
+        // std::cout << S << std::endl;
+        // std::cout << R << std::endl;
 
         std::cout << "-----------------------------------" << std::endl;
 
-        Mohcine.signForm(S);
-        Mohcine.executeForm(S);
+        // Mohcine.signForm(S);
+        Mohcine.signForm(R);
+        // Mohcine.executeForm(S);
+        Mohcine.executeForm(R);
         
         std::cout << "-----------------------------------" << std::endl;
     }
