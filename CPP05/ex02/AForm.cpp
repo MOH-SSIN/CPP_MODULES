@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 17:56:02 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/14 21:12:52 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/16 18:04:28 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,18 @@ AForm::AForm(std::string name, int executeGrade, int signGrade) : name(name),
         throw(GradeTooLowException());
 };
 
-//
+//3
+const char *AForm::GradeTooHighException::what() const throw()
+{
+    return ("Grade is too high");
+}
+
+const char *AForm::GradeTooLowException::what() const throw()
+{
+    return ("Grade is too low");
+}
+
+//4
 std::string AForm::getName() const
 {
     return this->name;
@@ -63,18 +74,7 @@ bool AForm::getSign() const
     return this->is_sign;
 }
 
-//
-const char *AForm::GradeTooHighException::what() const throw()
-{
-    return ("Grade is too high");
-}
-
-const char *AForm::GradeTooLowException::what() const throw()
-{
-    return ("Grade is too low");
-}
-
-//
+//5
 void AForm::beSigned(Bureaucrat &other)
 {
     if (other.getGrade() > signGrade)
@@ -82,7 +82,7 @@ void AForm::beSigned(Bureaucrat &other)
     this->is_sign = true;
 }
 
-//
+//7
 std::ostream &operator<<(std::ostream &os, const AForm &obj)
 {
     os << "Name: " << obj.getName()

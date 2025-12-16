@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 12:33:23 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/14 21:14:35 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/16 18:05:52 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,13 +79,6 @@ const char *Bureaucrat::GradeTooLowException::what() const throw()
 }
 
 //6
-std::ostream &operator<<(std::ostream &os, const Bureaucrat &obj)
-{
-    os << obj.getName() << ", bureaucrat grade " << obj.getGrade();
-    return (os);
-}
-
-//7
 void Bureaucrat::signForm(AForm &other)
 {
     try
@@ -100,7 +93,7 @@ void Bureaucrat::signForm(AForm &other)
     }
 }
 
-//8
+//7
 void Bureaucrat::executeForm(AForm const &form)
 {
     try
@@ -112,4 +105,11 @@ void Bureaucrat::executeForm(AForm const &form)
     {
         std::cout << this->getName() << " couldn't execute " << form.getName() << ": " << e.what() << "\n";
     }
+}
+
+//8
+std::ostream &operator<<(std::ostream &os, const Bureaucrat &obj)
+{
+    os << obj.getName() << ", bureaucrat grade " << obj.getGrade();
+    return (os);
 }

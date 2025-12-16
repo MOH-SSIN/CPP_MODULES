@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 17:56:11 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/14 21:13:01 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/16 18:04:03 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include <iostream>
 #include "Bureaucrat.hpp"
 
-#include "Bureaucrat.hpp" //3lach hadi makafyach !! pour Bureaucrat
+#include "Bureaucrat.hpp"
 
 class Bureaucrat;
 
@@ -51,20 +51,20 @@ class AForm
                 const char *what() const throw();
         };
 
-        //
+        //4
             std::string getName() const;
             int getExecuteGrade() const;
             int getSignGrade() const;
             bool getSign() const;
         
-        //
+        //5
         void beSigned(Bureaucrat &other);
         
-        //
+        //6
         virtual void execute(Bureaucrat const &executor) const = 0;
 };
 
-//4
+//7
 std::ostream &operator<<(std::ostream &os, const AForm &obj);
 
 #endif
