@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/21 12:47:11 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/21 17:19:57 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/21 17:30:31 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ ScalarConverter &ScalarConverter::operator=(const ScalarConverter &other)
 {
     if (this != &other)//pourquoi fai ca ok !!!
         *this = other;
-    return *this;
+    return (*this);
 }
 
 ScalarConverter::~ScalarConverter() {};
@@ -54,20 +54,20 @@ bool isInt(const std::string &s)
         i++;
 
     if (i == s.length())
-        return false;
+        return (false);
 
     for (; i < s.length(); i++)
     {
         if (!std::isdigit(s[i]))
-            return false;
+            return (false);
     }
-    return true;
+    return (true);
 }
 
 bool isFloat(const std::string &s)
 {
     if (s[s.length() - 1] != 'f')
-        return false;
+        return (false);
 
     size_t i = 0;
     bool hasDot = false;
@@ -80,13 +80,13 @@ bool isFloat(const std::string &s)
         if (s[i] == '.')
         {
             if (hasDot)
-                return false;
+                return (false);
             hasDot = true;
         }
         else if (!std::isdigit(s[i]))
-            return false;
+            return (false);
     }
-    return hasDot;
+    return (hasDot);
 }
 
 bool isDouble(const std::string &s)
@@ -102,13 +102,13 @@ bool isDouble(const std::string &s)
         if (s[i] == '.')
         {
             if (hasDot)
-                return false;
+                return (false);
             hasDot = true;
         }
         else if (!std::isdigit(s[i]))
-            return false;
+            return (false);
     }
-    return hasDot;
+    return (hasDot);
 }
 
 //-------------------------handleSpecialValue------------------------------//
@@ -175,7 +175,7 @@ void ScalarConverter::convert(const std::string &data)
 {
 
     if (is_special(data))
-        return handleSpecialValue(data);
+        return (handleSpecialValue(data));
 
     parse_input(data);
     
@@ -188,7 +188,7 @@ void ScalarConverter::convert(const std::string &data)
         std::cout << "int: " << static_cast<int>(c) << std::endl;
         std::cout << "float: " << static_cast<float>(c) << ".0f" << std::endl;
         std::cout << "double: " << static_cast<double>(c) << ".0" << std::endl;
-        return;
+        return ;
     }
 
     // ===== INT =====
@@ -198,7 +198,7 @@ void ScalarConverter::convert(const std::string &data)
         
         // Verification char
         if (temp < std::numeric_limits<int>::min() || temp > std::numeric_limits<int>::max())
-            printFromOverflow(), std::exit(0) ;
+            printFromOverflow(), std::exit(0);
 
         int n = static_cast<int>(temp);
 
