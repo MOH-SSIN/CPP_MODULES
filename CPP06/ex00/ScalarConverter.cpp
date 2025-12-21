@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/20 17:00:49 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/20 22:47:55 by mez-zahi         ###   ########.fr       */
+/*   Created: 2025/12/21 12:47:11 by mez-zahi          #+#    #+#             */
+/*   Updated: 2025/12/21 16:17:16 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,12 +29,89 @@ ScalarConverter &ScalarConverter::operator=(const ScalarConverter &other)
 ScalarConverter::~ScalarConverter() {};
 
 //2
+//-----------------Détection Type----------------//
+
+#include <string>
+#include <cctype>
+
+
 bool is_special(const std::string &data)
 {
     return (data == "-inff" || data == "+inff" || data == "nanf" ||
             data == "-inf"  || data == "+inf"  || data == "nan");
 }
 
+bool isChar(const std::string &s)
+{
+    return (s.length() == 1 && std::isprint(s[0]) && !std::isdigit(s[0]));
+}
+
+bool isInt(const std::string &s)
+{
+    size_t i = 0;
+
+    if (s[i] == '+' || s[i] == '-')
+        i++;
+
+    if (i == s.length())
+        return false;
+
+    for (; i < s.length(); i++)
+    {
+        if (!std::isdigit(s[i]))
+            return false;
+    }
+    return true;
+}
+
+bool isFloat(const std::string &s)
+{
+    if (s[s.length() - 1] != 'f')
+        return false;
+
+    size_t i = 0;
+    bool hasDot = false;
+
+    if (s[i] == '+' || s[i] == '-')
+        i++;
+
+    for (; i < s.length() - 1; i++)
+    {
+        if (s[i] == '.')
+        {
+            if (hasDot)
+                return false;
+            hasDot = true;
+        }
+        else if (!std::isdigit(s[i]))
+            return false;
+    }
+    return hasDot;
+}
+
+bool isDouble(const std::string &s)
+{
+    size_t i = 0;
+    bool hasDot = false;
+
+    if (s[i] == '+' || s[i] == '-')
+        i++;
+
+    for (; i < s.length(); i++)
+    {
+        if (s[i] == '.')
+        {
+            if (hasDot)
+                return false;
+            hasDot = true;
+        }
+        else if (!std::isdigit(s[i]))
+            return false;
+    }
+    return hasDot;
+}
+
+//-------------------------handleSpecialValue------------------------------//
 void handleSpecialValue(const std::string &data)
 {
     //1 char et int
@@ -59,6 +136,8 @@ void handleSpecialValue(const std::string &data)
 
     exit(0);
 }
+
+//-------------------------parse_input------------------------------//
 void parse_input(const std::string &data)
 {
     int i;
@@ -66,7 +145,7 @@ void parse_input(const std::string &data)
     i = 1;
     if (data.empty())
         std::cout << "Error input\n", std::exit(1);
-    if (isspace(data[0]))
+    if (isspace(data[0]) && data.size() > 1)//!!
         std::cout << "Error input\n", std::exit(1);
     if (data.size() > 1 && std::isalpha(data[0]))
         std::cout << "Error input\n", std::exit(1);
@@ -80,8 +159,9 @@ void parse_input(const std::string &data)
         i++;
     }
 }
+//------------------------------printFrom-----------------------------------//
 
-static long double ft_atoi(const std::string &data)
+long double ft_atoi(const std::string &data)
 {
     long double num = 0;
     std::string clean_data = data;
@@ -97,66 +177,115 @@ static long double ft_atoi(const std::string &data)
     return (num);
 }
 
+//---------------------------------------------------------------------//
+
 void ScalarConverter::convert(const std::string &data)
 {
-    if (is_special(data))
-        handleSpecialValue(data);
-    
     parse_input(data);
 
-    long double num = ft_atoi(data);
+    if (is_special(data))
+        return handleSpecialValue(data);
 
-    if (data.size() == 1 && std::isprint(data[0]))
-        num = static_cast<int>(data[0]);
-    
-    //static_cast
-    char char_value = static_cast<char>(num);
-    int int_value = static_cast<int>(num);
-    double double_value = static_cast<double>(num);
-    float float_value = static_cast<float>(num);
-    
-    //char
-    if (num < 0)
-        std::cout << "char: impossible\n";
-    else if (std::isprint(char_value))
-        std::cout << "char: '" << char_value << "'" << std::endl;
-    else
-        std::cout << "char: " << "Non displayable" << std::endl;
+    // ===== CHAR =====
+    if (isChar(data))
+    {
+        char c = data[0];
 
-    //int
-    std::cout << "int: " << int_value << std::endl;
+        std::cout << "char: '" << c << "'" << std::endl;
+        std::cout << "int: " << static_cast<int>(c) << std::endl;
+        std::cout << "float: " << static_cast<float>(c) << ".0f" << std::endl;
+        std::cout << "double: " << static_cast<double>(c) << ".0" << std::endl;
+        return;
+    }
 
-    //float
-    std::cout << "float: " << float_value << (std::floor(num) == num ? ".0f" : "f") << std::endl;
+    // ===== INT =====
+    if (isInt(data))
+    {
+        long long n = std::atoll(data.c_str()); // pour detecter overflow
 
-    //double
-    std::cout << "double: " << double_value << (std::floor(num) == num ? ".0" : "") << std::endl;
-    
+        // Vérification char
+        if (n < std::numeric_limits<char>::min() || n > std::numeric_limits<char>::max())
+            std::cout << "char: impossible" << std::endl;
+        else if (!std::isprint(static_cast<char>(n)))
+            std::cout << "char: Non displayable" << std::endl;
+        else
+            std::cout << "char: '" << static_cast<char>(n) << "'" << std::endl;
+
+        // Vérification int
+        if (n < std::numeric_limits<int>::min() || n > std::numeric_limits<int>::max())
+            std::cout << "int: impossible" << std::endl;
+        else
+            std::cout << "int: " << static_cast<int>(n) << std::endl;
+
+        // float & double
+        std::cout << "float: " << static_cast<float>(n) << (std::floor(n) == n ? ".0f" : "f") << std::endl;
+        // std::cout << "float: " << static_cast<float>(n) << ".0f" << std::endl;
+        std::cout << "float: " << static_cast<double>(n) << (std::floor(n) == n ? ".0" : "") << std::endl;
+        // std::cout << "double: " << static_cast<double>(n) << ".0" << std::endl;
+        
+        return ;
+    }
+
+    // ===== FLOAT =====
+    if (isFloat(data))
+    {
+        float f = std::atof(data.c_str());
+
+        // char
+        if (f < std::numeric_limits<char>::min() || f > std::numeric_limits<char>::max())
+            std::cout << "char: impossible" << std::endl;
+        else if (!std::isprint(static_cast<char>(f)))
+            std::cout << "char: Non displayable" << std::endl;
+        else
+            std::cout << "char: '" << static_cast<char>(f) << "'" << std::endl;
+
+        // int
+        if (f < std::numeric_limits<int>::min() || f > std::numeric_limits<int>::max())
+            std::cout << "int: impossible" << std::endl;
+        else
+            std::cout << "int: " << static_cast<int>(f) << std::endl;
+
+        // float & double
+        std::cout << "float: " << f << (std::floor(f) == f ? ".0f" : "f") << std::endl;
+        // std::cout << "float: " << f << "f" << std::endl;
+        std::cout << "float: " << static_cast<double>(f) << (std::floor(f) == f ? ".0" : "") << std::endl;
+        // std::cout << "double: " << static_cast<double>(f) << std::endl;
+        return ;
+    }
+
+    // ===== DOUBLE =====
+    if (isDouble(data))
+    {
+        double d = std::atof(data.c_str());
+
+        // char
+        if (d < std::numeric_limits<char>::min() || d > std::numeric_limits<char>::max())
+            std::cout << "char: impossible" << std::endl;
+        else if (!std::isprint(static_cast<char>(d)))
+            std::cout << "char: Non displayable" << std::endl;
+        else
+            std::cout << "char: '" << static_cast<char>(d) << "'" << std::endl;
+
+        // int
+        if (d < std::numeric_limits<int>::min() || d > std::numeric_limits<int>::max())
+            std::cout << "int: impossible" << std::endl;
+        else
+            std::cout << "int: " << static_cast<int>(d) << std::endl;
+
+        // float
+        if (d < -std::numeric_limits<float>::max() || d > std::numeric_limits<float>::max())
+            std::cout << "float: impossible" << std::endl;
+        else
+            std::cout << "float: " <<  static_cast<float>(d) << (std::floor(d) == d ? ".0f" : "f") << std::endl;
+            // std::cout << "float: " << static_cast<float>(d) << "f" << std::endl;
+
+        // double
+        std::cout << "float: " << d << (std::floor(d) == d ? ".0" : "") << std::endl;
+        // std::cout << "double: " << d << std::endl;
+        return ;
+    }
+
+    std::cout << "Error: invalid input" << std::endl;
+    std::exit(1);
 }
 
-
-/* Les Test
-
-./Ex00 "1.f"
-./Ex00 ".f"
-./Ex00 "..f"
-./Ex00 " ..f"
-./Ex00 " 1..f"
-./Ex00 " 1f"
-./Ex00 " 1f.f"
-./Ex00 " ff"
-./Ex00 ""
-./Ex00 " "
-./Ex00 "1."f
-./Ex00 "1."ff
-./Ex00 "1.0"f
-./Ex00 "1.0"ff
-./Ex00 "1"....f
-
-
-./Ex00 "\0"
-
-
-
-
- */
