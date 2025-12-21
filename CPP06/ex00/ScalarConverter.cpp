@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/21 12:47:11 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/21 16:17:16 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/21 17:06:39 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -161,31 +161,24 @@ void parse_input(const std::string &data)
 }
 //------------------------------printFrom-----------------------------------//
 
-long double ft_atoi(const std::string &data)
+void printFromOverflow()
 {
-    long double num = 0;
-    std::string clean_data = data;
-    
-    if (!clean_data.empty() && clean_data[clean_data.length() - 1] == 'f')
-    {
-        clean_data = clean_data.substr(0, clean_data.length() - 1);
-    }
-    
-    std::stringstream ss(clean_data);
-    ss >> num;
-    
-    return (num);
+    std::cout << "char: impossible" << std::endl;
+    std::cout << "int: impossible" << std::endl;
+    std::cout << "float: impossible" << std::endl;
+    std::cout << "double: impossible" << std::endl;
 }
 
 //---------------------------------------------------------------------//
 
 void ScalarConverter::convert(const std::string &data)
 {
-    parse_input(data);
 
     if (is_special(data))
         return handleSpecialValue(data);
 
+    parse_input(data);
+    
     // ===== CHAR =====
     if (isChar(data))
     {
@@ -201,9 +194,14 @@ void ScalarConverter::convert(const std::string &data)
     // ===== INT =====
     if (isInt(data))
     {
-        long long n = std::atoll(data.c_str()); // pour detecter overflow
-
+        long long temp = std::atoll(data.c_str()); // pour detecter overflow
+        
         // Vérification char
+        if (temp < std::numeric_limits<int>::min() || temp > std::numeric_limits<int>::max())
+            printFromOverflow(), std::exit(0) ;
+
+        int n = static_cast<int>(temp);
+
         if (n < std::numeric_limits<char>::min() || n > std::numeric_limits<char>::max())
             std::cout << "char: impossible" << std::endl;
         else if (!std::isprint(static_cast<char>(n)))
@@ -220,7 +218,7 @@ void ScalarConverter::convert(const std::string &data)
         // float & double
         std::cout << "float: " << static_cast<float>(n) << (std::floor(n) == n ? ".0f" : "f") << std::endl;
         // std::cout << "float: " << static_cast<float>(n) << ".0f" << std::endl;
-        std::cout << "float: " << static_cast<double>(n) << (std::floor(n) == n ? ".0" : "") << std::endl;
+        std::cout << "double: " << static_cast<double>(n) << (std::floor(n) == n ? ".0" : "") << std::endl;
         // std::cout << "double: " << static_cast<double>(n) << ".0" << std::endl;
         
         return ;
@@ -248,7 +246,7 @@ void ScalarConverter::convert(const std::string &data)
         // float & double
         std::cout << "float: " << f << (std::floor(f) == f ? ".0f" : "f") << std::endl;
         // std::cout << "float: " << f << "f" << std::endl;
-        std::cout << "float: " << static_cast<double>(f) << (std::floor(f) == f ? ".0" : "") << std::endl;
+        std::cout << "double: " << static_cast<double>(f) << (std::floor(f) == f ? ".0" : "") << std::endl;
         // std::cout << "double: " << static_cast<double>(f) << std::endl;
         return ;
     }
@@ -280,7 +278,7 @@ void ScalarConverter::convert(const std::string &data)
             // std::cout << "float: " << static_cast<float>(d) << "f" << std::endl;
 
         // double
-        std::cout << "float: " << d << (std::floor(d) == d ? ".0" : "") << std::endl;
+        std::cout << "double: " << d << (std::floor(d) == d ? ".0" : "") << std::endl;
         // std::cout << "double: " << d << std::endl;
         return ;
     }
