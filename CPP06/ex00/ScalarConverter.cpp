@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/21 12:47:11 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/21 17:06:39 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/21 17:19:57 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -196,7 +196,7 @@ void ScalarConverter::convert(const std::string &data)
     {
         long long temp = std::atoll(data.c_str()); // pour detecter overflow
         
-        // Vérification char
+        // Verification char
         if (temp < std::numeric_limits<int>::min() || temp > std::numeric_limits<int>::max())
             printFromOverflow(), std::exit(0) ;
 
@@ -217,10 +217,8 @@ void ScalarConverter::convert(const std::string &data)
 
         // float & double
         std::cout << "float: " << static_cast<float>(n) << (std::floor(n) == n ? ".0f" : "f") << std::endl;
-        // std::cout << "float: " << static_cast<float>(n) << ".0f" << std::endl;
         std::cout << "double: " << static_cast<double>(n) << (std::floor(n) == n ? ".0" : "") << std::endl;
-        // std::cout << "double: " << static_cast<double>(n) << ".0" << std::endl;
-        
+                
         return ;
     }
 
@@ -245,9 +243,7 @@ void ScalarConverter::convert(const std::string &data)
 
         // float & double
         std::cout << "float: " << f << (std::floor(f) == f ? ".0f" : "f") << std::endl;
-        // std::cout << "float: " << f << "f" << std::endl;
         std::cout << "double: " << static_cast<double>(f) << (std::floor(f) == f ? ".0" : "") << std::endl;
-        // std::cout << "double: " << static_cast<double>(f) << std::endl;
         return ;
     }
 
@@ -275,11 +271,10 @@ void ScalarConverter::convert(const std::string &data)
             std::cout << "float: impossible" << std::endl;
         else
             std::cout << "float: " <<  static_cast<float>(d) << (std::floor(d) == d ? ".0f" : "f") << std::endl;
-            // std::cout << "float: " << static_cast<float>(d) << "f" << std::endl;
 
         // double
         std::cout << "double: " << d << (std::floor(d) == d ? ".0" : "") << std::endl;
-        // std::cout << "double: " << d << std::endl;
+
         return ;
     }
 
