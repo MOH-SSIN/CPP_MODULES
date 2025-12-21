@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 17:01:04 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/20 22:52:03 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/21 17:14:38 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int main(int argc, char **argv)
 {
-    if (argc < 2)
+    if (argc != 2)
     {
         std::cerr << "Erreur: Veuillez fournir une valeur à convertir." << std::endl;
         return (1);
