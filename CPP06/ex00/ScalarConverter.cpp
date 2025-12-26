@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/21 12:47:11 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/21 17:30:31 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/26 14:02:31 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ ScalarConverter::ScalarConverter(const ScalarConverter &other)
 }
 ScalarConverter &ScalarConverter::operator=(const ScalarConverter &other)
 {
-    if (this != &other)//pourquoi fai ca ok !!!
+    if (this != &other)
         *this = other;
     return (*this);
 }
@@ -32,8 +32,6 @@ ScalarConverter::~ScalarConverter() {};
 //-----------------Détection Type----------------//
 
 #include <string>
-#include <cctype>
-
 
 bool is_special(const std::string &data)
 {

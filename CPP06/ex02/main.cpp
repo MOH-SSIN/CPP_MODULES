@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/22 12:45:45 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/22 13:46:16 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/26 14:03:00 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,7 @@ int main()
 {
     atexit(f);
 
-    std::srand(std::time(0)); // ✅ UNE seule fois
-
+    std::srand(std::time(0));
     Base *p1 = generate();
     Base *p2 = generate();
     Base *p3 = generate();
