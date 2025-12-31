@@ -6,7 +6,34 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 13:45:12 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/30 13:45:13 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/31 14:53:20 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef ITER_HPP
+#define ITER_HPP
+
+#include <iostream>
+#include <string>
+
+template <typename T>
+void    print(T &a)
+{
+    std::cout << a << " , ";
+}
+
+template <typename T>
+void increment(T &a)
+{
+    ++a;
+}
+
+template <typename T>
+void    iter(T* _array, size_t length, void (*f)(T&))
+{
+    for(size_t i = 0; i < length ; i++)
+        f(_array[i]);
+}
+
+
+#endif
