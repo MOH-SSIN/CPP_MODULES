@@ -1,22 +1,40 @@
 #include <iostream>
 #include <string>
 
-template <typename T, typename U>
-void print(T a, U b)
+template <typename T>
+T add(T a, T b)
 {
-    std::cout << "sizeof(a) = " << sizeof(a) << " , sizeof(b) = " << sizeof(b) << "\n";\
-    b[0] = 'i';
-    std::cout << a << " " << b << std::endl;
+    return (a + b);
 }
+template <typename T, typename U>
+class Pair
+{
+public:
+    T first;
+    U second;
+
+    Pair(T a, U b) : first(a), second(b) {std::cout << "hhhh lakahre \n";}
+};
+
+template <bool N>
+// template <int N>
+void printNumber()
+{
+    std::cout << N + 1 << std::endl;
+}
+
+
+template <typename T = std::string>
+class Box
+{
+public:
+    T value;
+};
 
 
 int main(void)
 {
-    // int a = 10;
-    // int& b = a;
-    // std::cout << "----> " << sizeof(b) << "\n"; 
-    std::string a = "Mohcine";
-    // print(10, "Mohcine");
-    print(10, a);
-    // print(10, 1.0);
+    // Pair<char> q('A', 42);
+    // Pair<float, float> p(10, 3.14f);
+
 }
