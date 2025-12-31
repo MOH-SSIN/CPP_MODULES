@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 13:44:55 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/31 14:54:04 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/31 14:54:50 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int main(void)
     std::cout << std::endl;
     ::iter(c_array, size, print<char>);
     
-    //char array
+    //string array
     std::string s_array[] = {"halo", "ich heiße", "Mohcine"};
     size = sizeof(s_array) / sizeof(std::string);
     std::cout << "\n======= string array : =====\n";
