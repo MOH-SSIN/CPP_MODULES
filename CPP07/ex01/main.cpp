@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 13:44:55 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/31 14:54:50 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2025/12/31 14:57:42 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int main(void)
 
     //char array
     char c_array[] = "Messi";
-    size = sizeof(c_array) / sizeof(char);
+    size = sizeof(c_array) / sizeof(char) - 1;
     std::cout << "\n======= char array : ======\n";
     ::iter(c_array, size, print<char>);
     std::cout << std::endl;
