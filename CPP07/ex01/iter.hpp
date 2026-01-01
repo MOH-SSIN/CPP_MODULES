@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 13:45:12 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/31 15:07:27 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2026/01/01 20:39:55 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ void increment(T &a)
 template <typename T>
 void    iter(T* _array, size_t length, void (*f)(T&))
 {
+    if (!_array)
+        return ;
     for(size_t i = 0; i < length ; i++)
         f(_array[i]);
 }
