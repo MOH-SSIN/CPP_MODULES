@@ -16,20 +16,23 @@
 #include <iostream>
 #include <string>
 
-template <typename T>
-void    print(T &a)
-{
-    std::cout << a << " ";
-}
+//DONNES POUR TEST 1
+// template <typename T>
+// void    print(T &a)
+// {
+//     std::cout << a << " ";
+// }
 
-template <typename T>
-void increment(T &a)
-{
-    ++a;
-}
+// template <typename T>
+// void increment(T &a)
+// {
+//     ++a;
+// }
 
-template <typename T>
-void    iter(T* _array, size_t length, void (*f)(T&))
+template <typename T , typename P>
+void    iter(T* _array, size_t length, P f)
+// void    iter(T* _array, size_t length, void (*f)(T&))
+
 {
     if (!_array)
         return ;

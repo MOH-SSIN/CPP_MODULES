@@ -71,7 +71,7 @@ Array<T> &Array<T>::operator=(const Array<T> &other)
 template <typename T>
 Array<T>::~Array()
 {
-    delete _array;
+    delete[] _array;//ici je dois faire []
 }
 
 //2
