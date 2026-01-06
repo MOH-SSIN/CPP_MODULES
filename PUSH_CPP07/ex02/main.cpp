@@ -11,10 +11,9 @@
 // /* ************************************************************************** */
 
 #include "Array.hpp"
-#include <cstdlib>  // srand, rand
-#include <ctime>    // time
+#include <cstdlib>
+#include <ctime>
 
-#define MAX_VAL 750
 
 int main(int, char**)
 {
