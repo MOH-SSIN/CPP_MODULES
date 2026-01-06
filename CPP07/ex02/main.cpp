@@ -10,11 +10,10 @@
 // /*                                                                            */
 // /* ************************************************************************** */
 
-// #include "Array.hpp"
+#include "Array.hpp"
 
 #include <cstdlib>  // srand, rand
 #include <ctime>    // time
-#include "Array.hpp"
 #define MAX_VAL 750
 
 int main(int, char**)
