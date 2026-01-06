@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 13:45:38 by mez-zahi          #+#    #+#             */
-/*   Updated: 2025/12/31 18:16:01 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2026/01/06 12:45:07 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ class Array
         ~Array();
         
         //2
-        Array(unsigned int n);
+        Array(int n);
 
         //3
         T &operator[](size_t index);
@@ -76,8 +76,11 @@ Array<T>::~Array()
 
 //2
 template <typename T>
-Array<T> ::Array(unsigned int n) : _size(n)
+Array<T> ::Array(int n)
 {
+    if (n < 0)
+        throw std::exception();
+    _size = n;
     _array = new T[_size];
 }
 
