@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/17 12:41:24 by mez-zahi          #+#    #+#             */
-/*   Updated: 2026/01/17 16:19:30 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2026/01/17 19:44:38 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int Span::shortestSpan()
 {
     // if (_maxSize < 2)
     if (_numbers.size() < 2)
-        throw std::logic_error("Not enough numbers to find a span");
+        throw std::logic_error("The span is full");
 
     std::vector<int> sorted(_numbers);
     int minSpan;
@@ -69,7 +69,7 @@ int Span::longestSpan()
 {
     // if (_maxSize < 2)
     if (_numbers.size() < 2)
-        throw std::logic_error("Not enough numbers to find a span");
+        throw std::logic_error("The span is full");
 
     int minNum = *std::min_element(_numbers.begin(), _numbers.end());
     int maxNum = *std::max_element(_numbers.begin(), _numbers.end());
