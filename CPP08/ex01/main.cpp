@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/17 12:39:53 by mez-zahi          #+#    #+#             */
-/*   Updated: 2026/01/17 19:52:17 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2026/01/17 20:01:47 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,8 @@ int main(void)
         for (size_t i = 0; i < 25; i++)
             plage.push_back(i);
         sp.addRange(plage.begin(), plage.end());
-        std::cout << "Shortest Span: " << sp.shortestSpan() << std::endl; // 2
-        std::cout << "Longest Span: " << sp.longestSpan() << std::endl;   // 14
+        std::cout << "Shortest Span: " << sp.shortestSpan() << std::endl; // 0
+        std::cout << "Longest Span: " << sp.longestSpan() << std::endl;   // 24
         std::cout << "---------------------Test 2-----------------------" << std::endl;
         
         Span sp2(10000);
