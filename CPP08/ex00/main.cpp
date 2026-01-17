@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 15:42:19 by mez-zahi          #+#    #+#             */
-/*   Updated: 2026/01/17 10:56:43 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2026/01/17 12:05:14 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int main(void)
     }
     catch(const std::exception& e)
     {
-        std::cerr << e.what() << std::endl;
+        std::cout << "Error: " << e.what() << std::endl;
     }
     
 }
