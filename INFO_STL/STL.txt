@@ -1,6 +1,77 @@
 
 
-#Structure interne pour std::deque
+                        #Structure interne pour std::deque
+
+                I)
+
+1) La Structure Interne (L'objet sur la Stack)
+
+    Quand tu crées un std::deque<int> d;, l'objet sur la Stack est un peu plus complexe que le vecteur. Il contient généralement :
+
+    Un pointeur vers la "Map" : C'est un tableau de pointeurs.
+
+    La taille de la Map : Pour savoir combien de blocs on peut gérer.
+
+    Deux Itérateurs (start et finish) : Un qui pointe sur le premier élément et un sur le dernier.
+
+
+2) La Map et les Blocs (Sur le Tas / Heap)
+
+    C'est ici que ça devient génial. La mémoire n'est pas un seul bloc, mais plusieurs blocs séparés.
+
+    Les Blocs (Nodes) : Ce sont des petits tableaux de taille fixe (ex: 512 octets). Ils contiennent tes int.
+
+    La Map : C'est un tableau qui contient les adresses de tous ces blocs.
+
+
+                II) Explication des elemnt qui sont dans interne de l'objet  std::dequ
+
+1) Composition de l'objet Deque (Sur la Stack)
+
+    Maintenant, regardons ce qu'il y a dans l'objet std::deque complet :
+
+    start (Itérateur) : ... octets. (Sait où commence le premier élément).
+
+    finish (Itérateur) : ... octets. (Sait où s'arrête le dernier élément).
+
+    map (Pointeur) : 8 octets. (L'adresse du tableau central sur le tas).
+
+    map_size (size_t) : 8 octets. (Combien de cases il y a dans la Map)
+
+2)Explicaion :
+
+2-1) _M_map (Le Pointeur vers la Map)
+
+    Sur la Stack : Tu as juste une petite variable qui contient une adresse mémoire (ex: 0xAAAA).
+
+    Sur le Heap : À cette adresse 0xAAAA, il y a un tableau de pointeurs. Chaque case de ce tableau contient l'adresse d'un bloc de données (un morceau de mémoire où sont tes int).
+
+    Pourquoi c'est important ? Sans ce pointeur, l'objet deque serait perdu. C'est le seul lien qu'il possède pour retrouver tous les petits blocs éparpillés sur le tas.
+
+        STACK (Pile)                     HEAP (Tas / Mémoire)
+    +------------------+              MAP (Tableau de pointeurs)
+    |  Objet Deque     |             +-------+-------+-------+
+    | [ptr_to_map  ]---|------------>| 0x00  | 0x100 | 0x200 |
+    |                  |             +-------+---|---+---|---+
+    |                  |                         |       |
+    |                  |         +---------------+       +---------------+
+    +------------------+         |                                       |
+                                v                                       v
+                            BLOC 1 (0x100)                          BLOC 2 (0x200)
+                    +-------+-------+-------+               +-------+-------+-------+
+                    |  [0]  |  [1]  |  [2]  |               |  [3]  |  [4]  |  [5]  |
+                    |  10   |  20   |  30   |               |  40   |  50   |  60   |
+                    +-------+-------+-------+               +-------+-------+-------+
+
+" QUESTION " : Pourquoi c'est mieux que le Vector pour le début ?
+
+    Imagine que tu veux faire push_front(5) (ajouter 5 au début) :
+
+    Le Vector : Il doit pousser 10, 20, 30, 40, 50, 60 vers la droite. C'est lent.
+
+    La Deque : Elle regarde la Map. Elle voit qu'il y a une case vide (0x00) avant le Bloc 1. Elle crée un nouveau bloc, met l'adresse dans la Map, et place le "5" dedans. Rien ne bouge.
+
+
 
 1. La Structure sur la STACK (Le "Cerveau")
 L'objet std::deque que tu déclares est un gestionnaire qui contient deux itérateurs maîtres et un pointeur vers une carte (Map).
