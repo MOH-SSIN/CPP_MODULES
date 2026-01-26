@@ -69,10 +69,70 @@
 
     Le Vector : Il doit pousser 10, 20, 30, 40, 50, 60 vers la droite. C'est lent.
 
-    La Deque : Elle regarde la Map. Elle voit qu'il y a une case vide (0x00) avant le Bloc 1. Elle crée un nouveau bloc, met l'adresse dans la Map, et place le "5" dedans. Rien ne bouge.
+    La Deque : Elle regarde la Map. Elle voit qu'il y a une case vide (0x00) avant le Bloc 1. Elle crée un nouveau bloc,
+    met l'adresse dans la Map, et place le "5" dedans. Rien ne bouge.
 
+2-2) M_map_size (La Taille de la Map)
 
+    - Il ne représente pas le nombre de blocs actuellement utilisés. Il représente le nombre total de cases disponibles dans le tableau "Map"
 
+    - Son utilité : C'est la limite de sécurité. La deque l'utilise pour savoir si elle peut encore ajouter un nouveau bloc ou si elle doit d'abord agrandir le tableau Map lui-même.
+
+    - Exemple : Si ta Map a une taille (map_size) de 8, cela veut dire que tu as de la place pour stocker les adresses de 8 blocs de données.
+    Même si tu n'utilises que 2 blocs pour l'instant, ta map_size reste à 8.
+
+        STACK (Pile)                         HEAP (Le Tas)
+    +-----------------------+          +---------------------------------+
+    |   OBJET DEQUE         |          |          TABLEAU MAP            |
+    |-----------------------|          |---------------------------------|
+    | [_M_map] -------------|--------->| [Case 0] : @Adresse_Bloc_A      |
+    |                       |          | [Case 1] : @Adresse_Bloc_B      |
+    | [_M_map_size : 3]     |          | [Case 2] : NULL                 |
+    +-----------------------+          |                                 |
+                                       +---------------------------------+
+
+2-3) relation entre tableau Map et taile de Map
+
+    2-3-1) La règle de création d'un bloc
+    
+    La std::deque n'attend pas que la Map (les 8 cases) soit pleine pour agir. Elle regarde uniquement le bloc où elle est en train d'écrire.
+
+    Si tu fais un push_back et que le Bloc n°2 est plein (il n'y a plus de place physique pour un nouvel int), la deque va :
+
+    Demander au système (le Heap) de créer le Bloc n°3.
+
+    Prendre l'adresse de ce nouveau Bloc n°3.
+
+    Mettre cette adresse dans la 3ème case de ta Map.
+
+    2-3-2) Pourquoi la map_size est importante ici ?
+
+    Avant de créer le Bloc n°3, la deque fait une vérification rapide : "Est-ce que l'indice du prochain bloc (indice 2, car on commence à 0) est inférieur à ma _M_map_size (8) ?"
+
+    Si OUI (ton cas) : Elle utilise la case vide suivante dans la Map. C'est très rapide.
+
+    Si NON (si tu avais déjà 8 blocs) : Elle doit d'abord agrandir la Map (passer de 8 à 16 cases par exemple) avant de pouvoir enregistrer l'adresse du nouveau bloc.
+
+    Schéma Récapitulatif
+    Voici comment ces deux-là collaborent :
+
+    STACK (Pile)                         HEAP (Le Tas)
+    +-----------------------+          +---------------------------------+
+    |   OBJET DEQUE         |          |          TABLEAU MAP            |
+    |-----------------------|          |---------------------------------|
+    | [_M_map] -------------|--------->| [Case 0] : @Adresse_Bloc_A      |
+    |                       |          | [Case 1] : @Adresse_Bloc_B      |
+    | [_M_map_size : 4]     |          | [Case 2] : NULL                 |
+    +-----------------------+          | [Case 3] : NULL                 |
+                                       +---------------------------------+
+                                         ^--- (Il y a 4 cases ici) ---^
+
+    En résumé :
+    _M_map : C'est le doigt qui pointe vers le tableau d'adresses.
+
+    _M_map_size : C'est le nombre de cases dans ce tableau (ici 4).
+
+/////////////////////////////////
 1. La Structure sur la STACK (Le "Cerveau")
 L'objet std::deque que tu déclares est un gestionnaire qui contient deux itérateurs maîtres et un pointeur vers une carte (Map).
 
