@@ -132,6 +132,48 @@
 
     _M_map_size : C'est le nombre de cases dans ce tableau (ici 4).
 
+4) les deux itérateur start et finish
+
+4-1) L'Objet std::deque 
+
+    - Sur la pile, l'objet std::deque est une structure qui contient principalement deux itérateurs (start et finish) .
+
+    - En C++98, un itérateur de deque n'est pas un simple pointeur (contrairement au vecteur). C'est une structure qui contient 4 pointeurs :
+
+    cur : Pointe sur l'élément actuel.
+
+    first : Pointe sur le début du bloc actuel.
+
+    last : Pointe sur la fin du bloc actuel (la limite).
+
+    node : Pointe vers la case de la Map (pour savoir dans quel bloc on est).
+
+4-2)Pourquoi un simple pointeur ne suffit pas ?
+
+    - Dans un std::vector, un itérateur est juste un int*. S'il fait ptr++,il passe à la case mémoire suivante.
+    Facile. Dans une std::deque, si tu arrives à la fin d'un bloc, 
+    faire ptr++ doit te faire "sauter" vers un autre bloc qui peut être n'importe où ailleurs dans le tas (Heap).
+
+    - C'est pour ce "saut" que l'itérateur a besoin de 4 informations (pointeurs).
+
+4-3)3. Comment ils travaillent ensemble ? (Exemple concret) (ona voir apres cette chose en dettaile)
+
+Imagine que tu es sur l'itérateur start et que tu fais ++it. Voici ce que l'itérateur fait en interne :
+
+Incrémentation : Il fait cur++.
+
+Vérification de frontière : Il regarde si cur == last.
+
+Le Saut (Si bloc fini) : * Il va à node + 1 (case suivante de la Map).
+
+Il récupère la nouvelle adresse du bloc.
+
+Il met à jour first et last avec les limites de ce nouveau bloc.
+
+Il met cur sur first
+
+
+
 /////////////////////////////////
 
 1. La Structure sur la STACK (Le "Cerveau")
