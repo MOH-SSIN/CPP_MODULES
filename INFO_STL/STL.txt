@@ -2,7 +2,7 @@
 
                         #Structure interne pour std::deque
 
-                I)
+                I) Idee generale  
 
 1) La Structure Interne (L'objet sur la Stack)
 
