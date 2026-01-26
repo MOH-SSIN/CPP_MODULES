@@ -1,0 +1,94 @@
+
+
+#Structure interne pour std::deque
+
+1. La Structure sur la STACK (Le "Cerveau")
+L'objet std::deque que tu déclares est un gestionnaire qui contient deux itérateurs maîtres et un pointeur vers une carte (Map).
+
+Contrairement au vector (qui utilise des pointeurs simples), les itérateurs de la deque sont "intelligents" et contiennent chacun 4 pointeurs :
+
+cur : L'adresse de l'élément actuel.
+
+first : Le début du bloc mémoire actuel.
+
+last : La fin du bloc mémoire actuel.
+
+node : Un pointeur vers la case de la Map qui gère ce bloc.
+
+2. La Structure sur le HEAP (Les Données)
+Sur le tas, la mémoire est organisée en deux niveaux :
+
+A. La "Map" (Le Répertoire)
+C'est un tableau de pointeurs. Chaque case de ce tableau contient l'adresse d'un Bloc.
+
+Si tu ajoutes des éléments au début, on remplit la Map vers la gauche.
+
+Si tu ajoutes des éléments à la fin, on remplit la Map vers la droite.
+
+B. Les Blocs (Les Tiroirs)
+Ce sont des morceaux de mémoire de taille fixe (souvent 512 octets).
+C'est là que sont stockés tes éléments (tes int, par exemple) de façon contiguë.
+
+-----> Explicaion pour les membdre de obj ok std::deque
+-))) _M_map (Le Pointeur vers la Map)
+C'est l'adresse (8 octets) du sommaire de ton livre.
+
+Sur la Stack : Tu as juste une petite variable qui contient une adresse mémoire (ex: 0xAAAA).
+
+Sur le Heap : À cette adresse 0xAAAA, il y a un tableau de pointeurs. Chaque case de ce tableau contient l'adresse d'un bloc de données (un morceau de mémoire où sont tes int).
+
+Pourquoi c'est important ? Sans ce pointeur, l'objet deque serait perdu. C'est le seul lien qu'il possède pour retrouver tous les petits blocs éparpillés sur le tas.
+
+-))) M_map_size (La Taille de la Map)
+C'est un nombre entier (8 octets) qui définit la capacité de ton sommaire.
+
+Ce qu'il représente : Le nombre de "cases" disponibles dans le tableau Map actuel.
+
+Son utilité : C'est la limite de sécurité. La deque l'utilise pour savoir si elle peut encore ajouter un nouveau bloc ou si elle doit d'abord agrandir le tableau Map lui-même.
+
+---> relation entre tableau Map et taile de Map
+
+1. La règle de création d'un bloc
+La std::deque n'attend pas que la Map (les 8 cases) soit pleine pour agir. Elle regarde uniquement le bloc où elle est en train d'écrire.
+
+Si tu fais un push_back et que le Bloc n°2 est plein (il n'y a plus de place physique pour un nouvel int), la deque va :
+
+Demander au système (le Heap) de créer le Bloc n°3.
+
+Prendre l'adresse de ce nouveau Bloc n°3.
+
+Mettre cette adresse dans la 3ème case de ta Map.
+
+2. Pourquoi la map_size est importante ici ?
+Avant de créer le Bloc n°3, la deque fait une vérification rapide : "Est-ce que l'indice du prochain bloc (indice 2, car on commence à 0) est inférieur à ma _M_map_size (8) ?"
+
+Si OUI (ton cas) : Elle utilise la case vide suivante dans la Map. C'est très rapide.
+
+Si NON (si tu avais déjà 8 blocs) : Elle doit d'abord agrandir la Map (passer de 8 à 16 cases par exemple) avant de pouvoir enregistrer l'adresse du nouveau bloc.
+
+Schéma Récapitulatif
+Voici comment ces deux-là collaborent :
+
+STACK (Pile)                         HEAP (Le Tas)
++-----------------------+          +---------------------------------+
+|   OBJET DEQUE         |          |          TABLEAU MAP            |
+|-----------------------|          |---------------------------------|
+| [_M_map] -------------|--------->| [Case 0] : @Adresse_Bloc_A      |
+|                       |          | [Case 1] : @Adresse_Bloc_B      |
+| [_M_map_size : 4]     |          | [Case 2] : NULL                 |
++-----------------------+          | [Case 3] : NULL                 |
+                                   +---------------------------------+
+                                     ^--- (Il y a 4 cases ici) ---^
+
+En résumé :
+_M_map : C'est le doigt qui pointe vers le tableau d'adresses.
+
+_M_map_size : C'est le nombre de cases dans ce tableau (ici 4).
+
+
+-))) itérateur start dans object std::deque
+
+
+
+
+
