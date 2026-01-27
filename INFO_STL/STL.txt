@@ -156,7 +156,12 @@
 
     - C'est pour ce "saut" que l'itérateur a besoin de 4 informations (pointeurs).
 
-4-3)3. Comment ils travaillent ensemble ? (Exemple concret) (ona voir apres cette chose en dettaile)
+4-3) info suplementaire pour start.node et finish.node(hdi li ajoutiit , plus de ca 5asni n3rfe pointeur avec le vercto mkib9wch valide masi deque la ... 3lach )
+
+    Le pointeur start.node et finish.node pointent vers le centre de la Map.
+    Pourquoi ? Pour pouvoir ajouter des blocs à gauche (début) ou à droite (fin) sans devoir déplacer la Map immédiatement.
+
+4-3) Comment ils travaillent ensemble ? (Exemple concret) (ona voir apres cette chose en dettaile)
 
 Imagine que tu es sur l'itérateur start et que tu fais ++it. Voici ce que l'itérateur fait en interne :
 
