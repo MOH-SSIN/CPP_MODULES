@@ -631,33 +631,5 @@ Il met cur sur first
 
     + pop_front : modifie start.
 
-/////////////////////////////////
-
-1. La Structure sur la STACK (Le "Cerveau")
-L'objet std::deque que tu déclares est un gestionnaire qui contient deux itérateurs maîtres et un pointeur vers une carte (Map).
-
-Contrairement au vector (qui utilise des pointeurs simples), les itérateurs de la deque sont "intelligents" et contiennent chacun 4 pointeurs :
-
-cur : L'adresse de l'élément actuel.
-
-first : Le début du bloc mémoire actuel.
-
-last : La fin du bloc mémoire actuel.
-
-node : Un pointeur vers la case de la Map qui gère ce bloc.
-
-2. La Structure sur le HEAP (Les Données)
-Sur le tas, la mémoire est organisée en deux niveaux :
-
-A. La "Map" (Le Répertoire)
-C'est un tableau de pointeurs. Chaque case de ce tableau contient l'adresse d'un Bloc.
-
-Si tu ajoutes des éléments au début, on remplit la Map vers la gauche.
-
-Si tu ajoutes des éléments à la fin, on remplit la Map vers la droite.
-
-B. Les Blocs (Les Tiroirs)
-Ce sont des morceaux de mémoire de taille fixe (souvent 512 octets).
-C'est là que sont stockés tes éléments (tes int, par exemple) de façon contiguë.
 
 
