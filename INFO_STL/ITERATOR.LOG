@@ -1,0 +1,35 @@
+
+
+“Random Access” ?
+
+    -> Le terme Random Access = “accès aléatoire” (comme en mémoire, tu peux aller **directement à n’importe quel élément sans parcourir tous les précédents”).
+
+    
+->
+typedef _Tp                                      value_type;            // type des éléments du vector (ex: int)
+typedef _Allocator                               allocator_type;        // type de l’allocation mémoire 
+typedef typename __base::__alloc_traits          __alloc_traits;        // traits pour l’allocation (STL interne)
+typedef typename __base::reference               reference;             // type référence sur un élément (T&)
+typedef typename __base::const_reference         const_reference;       // référence constante sur élément (const T&)
+typedef typename __base::size_type               size_type;             // type pour la taille (size_t)
+typedef typename __base::difference_type         difference_type;       // type pour la différence entre positions (ptrdiff_t)
+typedef typename __base::pointer                 pointer;               // pointeur vers élément (T*)
+typedef typename __base::const_pointer           const_pointer;         // pointeur constant (const T*)
+typedef __wrap_iter<pointer>                     iterator;              // iterator classique (modifiable)
+typedef __wrap_iter<const_pointer>               const_iterator;        // iterator constant (ne peut pas modifier l’élément)
+typedef _VSTD::reverse_iterator<iterator>       reverse_iterator;       // iterator qui parcourt le vector à l’envers
+typedef _VSTD::reverse_iterator<const_iterator> const_reverse_iterator; // reverse iterator constant
+
+
+
+->
+    typedef _Iter                                                      iterator_type;       // Sert pour récupérer le type original de l’iterator 
+    typedef typename iterator_traits<iterator_type>::iterator_category iterator_category;   // Utilisé par les algorithmes STL pour savoir ce qu’on peut faire (it+n, <, etc.)
+    typedef typename iterator_traits<iterator_type>::value_type        value_type;          // Type des éléments pointés → int dans vector<int>
+    typedef typename iterator_traits<iterator_type>::difference_type   difference_type;     // Type pour la distance entre deux iterators → it2 - it1
+    typedef typename iterator_traits<iterator_type>::pointer           pointer;             // Type du pointeur vers l’élément → int* (Permet d’utiliser it-> ou *it via un pointeur)
+    typedef typename iterator_traits<iterator_type>::reference         reference;           // Type référence sur l’élément → int& (Permet de modifier directement l’élément pointé)
+
+
+
+--> je dois comdpre les type def de vector , plus de ca codmpre dyal iterator plus exmple f utildation dyalhome ok <3 c'est ca ok     

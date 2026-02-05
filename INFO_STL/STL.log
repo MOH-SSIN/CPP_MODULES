@@ -32,7 +32,7 @@
 
     C'est grâce à _Myend que le vecteur sait quand il doit déménager.
 
-    Si _Mylast < _Myend : Il y a encore de la place "vide" (allouée mais pas utilisée). On peut ajouter un élément très vite ($O(1)$).
+    Si _Mylast < _Myend : Il y a encore de la place "vide" (allouée mais pas utilisée). On peut ajouter un élément très vite (O(1)).
 
     Si _Mylast == _Myend : Le vecteur est plein. Si tu veux ajouter un élément, il 
 
@@ -75,7 +75,7 @@
 
 1) La structure de l'Objet std::list
 
-    Quand tu déclares std::list<int> l;, l'objet l occupe 24 octets (sur un système 64 bits). Ces 24 octets servent à stocker le "cerveau" de la liste :
+    Quand tu déclares std::list<int> l; l'objet l occupe 24 octets (sur un système 64 bits). Ces 24 octets servent à stocker le "cerveau" de la liste :
 
     1 .Pointeur node_ptr (8 octets) : Il pointe vers un nœud spécial (la sentinelle).
 
@@ -127,7 +127,7 @@
 
     l.begin() : C'est le Next de la sentinelle (Nœud 10).
 
-    l.end() : C'est la sentinelle elle-même ! (C'est pour ça qu'on ne peut pas déréférencer end()). // déréférencer <=> *it ok !!
+    l.end() : C'est la sentinelle elle-même ! (C'est pour ça qu'on ne peut pas déréférencer end()). // le déréférencer c'est  <=> *it ok !!
 
     Avantage technique : Pas besoin de vérifier si Next == NULL à chaque fois. Si tu recules depuis le début, tu tombes sur la sentinelle. Si tu avances depuis la fin, tu tombes sur la sentinelle.
 
@@ -289,7 +289,7 @@
     La Map : C'est un tableau qui contient les adresses de tous ces blocs.
 
 
-                II) Explication des elemnt qui sont dans interne de l'objet  std::dequ
+                II) Explication des element qui sont dans interne de l'objet  std::deque
 
 1) Composition de l'objet Deque (Sur la Stack)
 
@@ -397,7 +397,7 @@
 
     _M_map_size : C'est le nombre de cases dans ce tableau (ici 4).
 
-    2-3-3) La règle de création d'un bloc
+    2-3-3) La règle de création d'un bloc (idee simple)
 
     La std::deque n'attend pas que la Map (les 8 cases) soit pleine pour agir. Elle regarde uniquement le bloc où elle est en train d'écrire.
 
