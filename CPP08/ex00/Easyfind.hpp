@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 17:05:43 by mez-zahi          #+#    #+#             */
-/*   Updated: 2026/02/17 20:38:58 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2026/02/19 09:32:29 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,6 @@
 #define EASYFIND_HPP
 
 #include <iostream>
-
-#include <stdexcept>// je pense pour std::out_of_range
-
 
 template <typename T>
 typename T::iterator easyfind(T& container, int value)

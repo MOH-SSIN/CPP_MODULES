@@ -6,7 +6,7 @@
 /*   By: mez-zahi <mez-zahi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/18 19:25:49 by mez-zahi          #+#    #+#             */
-/*   Updated: 2026/02/17 20:37:34 by mez-zahi         ###   ########.fr       */
+/*   Updated: 2026/02/19 09:36:43 by mez-zahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ class MutantStack : public std::stack<T, Container>
         {
             if (this != &other)
                 std::stack<T, Container>::operator=(other);
-                // std::stack<T>::operator=(other);// error dans le cas a = b et les deux avec <T, Container> et pas <T>
             return (*this);
         }
         ~MutantStack() {};
