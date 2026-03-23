@@ -11,7 +11,7 @@
 class BitcoinExchange
 {
     private :
-        std::map<std::string , double > d_t;
+        std::map<std::string , double > d_v;
     public :
     //0   
         BitcoinExchange();
