@@ -13,10 +13,13 @@ class BitcoinExchange
     private :
         std::map<std::string , double > d_t;
     public :
+    //0   
         BitcoinExchange();
         BitcoinExchange(const BitcoinExchange&other );
         BitcoinExchange& operator=(const BitcoinExchange&other);
         ~BitcoinExchange();
+    //1
+    void processInput(const std::string &filename);
 };
 
 

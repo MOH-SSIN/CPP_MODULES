@@ -1,7 +1,7 @@
 #include "BitcoinExchange.hpp"
 
 
-
+//0
 BitcoinExchange::BitcoinExchange() : d_t() {}
 
 BitcoinExchange::BitcoinExchange(const BitcoinExchange&other) : d_t(other.d_t){};
@@ -15,3 +15,8 @@ BitcoinExchange& BitcoinExchange::operator=(const BitcoinExchange&other)
 
 BitcoinExchange::~BitcoinExchange() {}
 
+//1
+void BitcoinExchange::processInput(const std::string &filename)
+{
+    std::cout << filename << std::endl;
+}
