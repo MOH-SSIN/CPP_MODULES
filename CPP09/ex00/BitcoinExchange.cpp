@@ -2,14 +2,14 @@
 
 
 //0
-BitcoinExchange::BitcoinExchange() : d_t() {}
+BitcoinExchange::BitcoinExchange() : d_v() {}
 
-BitcoinExchange::BitcoinExchange(const BitcoinExchange&other) : d_t(other.d_t){};
+BitcoinExchange::BitcoinExchange(const BitcoinExchange&other) : d_v(other.d_v){};
 
 BitcoinExchange& BitcoinExchange::operator=(const BitcoinExchange&other)
 {
     if (this != &other)
-        d_t.operator=(other.d_t);
+        d_v.operator=(other.d_v);
     return (*this);
 }
 
