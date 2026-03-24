@@ -11,8 +11,6 @@ int main(int argc, char **argv)
     {
         BitcoinExchange btc;
         btc.processInput(argv[1]);
-        // std::cout << "-----------------\n";
-        // btc.aficher();
     }
     catch(const std::exception& e)
     {
@@ -21,3 +19,12 @@ int main(int argc, char **argv)
     }
     return (0);
 }
+
+/* 
+Une remarque mohcine il une problem de afichage dans les double ok 
+esmple dans fihcier input on 2025-01-09 | 1 ok et dans il gande pour tout les date ok 
+donc on utlisee 2022-03-29,47115.93 il afficher 2025-01-09 => 1 = 47115.9 normalement
+2025-01-09 => 1 = 47115.93(on perdre 3....!!!)
+
+
+*/
