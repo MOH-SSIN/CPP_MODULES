@@ -19,11 +19,13 @@ class BitcoinExchange
         BitcoinExchange& operator=(const BitcoinExchange&other);
         ~BitcoinExchange();
     //1
-    void processInput(const std::string &inputfile);
+        void processInput(const std::string &inputfile);
     //2
-    void loadDatabase(const std::string &filename);
+        void loadDatabase(const std::string &filename);
+    //3
+        void parseInput(const std::string &filename);
     //
-    void aficher();
+        void aficher();
 };
 
 

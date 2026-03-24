@@ -2,7 +2,7 @@
 
 
 //Fonction Utils
-bool IsValidCsv(const std::string &buffer)
+bool IsCsvFormat(const std::string &buffer)
 {
     return ((std::isdigit(buffer[0]) &&
              std::isdigit(buffer[1]) &&
@@ -43,18 +43,19 @@ void BitcoinExchange::loadDatabase(const std::string &filename)
     std::ifstream data_file("data.csv");
 
     if (!data_file.is_open() || !input_file.is_open())
-        throw std::invalid_argument("file doesn't exit");
+        throw std::invalid_argument("[data/input]File not found or cannot be opened .");
     
     std::string buffer;
     getline(data_file, buffer);
+    if (buffer != "date,exchange_rate")
+        throw std::runtime_error("Invalid header format. Expected 'date,exchange_rate' ");
     while(getline(data_file, buffer))
     {
-        if (!IsValidCsv(buffer))
-            throw std::invalid_argument("Date invalid !");
+        if (!IsCsvFormat(buffer))
+            throw std::runtime_error("Date invalid !");
         size_t pos = buffer.find(',');
         if (pos == std::string::npos)
-            throw std::invalid_argument("File invalid !");
-
+            throw std::runtime_error("File invalid !");
         double value;
         std::stringstream ss(buffer.substr(pos + 1));
         ss >> value;
@@ -63,6 +64,21 @@ void BitcoinExchange::loadDatabase(const std::string &filename)
         std::string date = buffer.substr(0, 10);
         d_v[date] = value;
     }
+}
+
+//3
+void BitcoinExchange::parseInput(const std::string &filename)
+{
+    std::ifstream input_file(filename.c_str());
+    if(!input_file.is_open())
+        throw std::runtime_error("[input]File not found or cannot be opened .");
+    std::string line;
+    std::getline(input_file, line);
+    if (line != "date | value")
+        throw std::runtime_error("Invalid header format. Expected 'date | value' ");
+    // while (std::getline(input_file, line))
+        // parseLine(line);
+    // (void)filename;
 }
 
 //
