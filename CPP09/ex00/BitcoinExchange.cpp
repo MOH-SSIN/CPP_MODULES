@@ -185,7 +185,7 @@ void BitcoinExchange::getPrice(const std::string &line, double nbr_btc)
         std::cout << date << " => " << nbr_btc << " = " << it->second * nbr_btc << std::endl;
 }
 
-//
+//utils
 void BitcoinExchange::aficher()
 {
     std::map<std::string , double >::iterator it = d_v.begin();
