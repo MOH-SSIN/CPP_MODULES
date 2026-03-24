@@ -26,6 +26,8 @@ class BitcoinExchange
         void parseInput(const std::string &filename);
     //4
         void processLine(const std::string &line);
+    //5
+        void getPrice(const std::string &line, double nbr_btc);
     //
         void aficher();
 };

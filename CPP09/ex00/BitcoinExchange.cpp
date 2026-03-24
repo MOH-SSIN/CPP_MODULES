@@ -149,7 +149,8 @@ void  BitcoinExchange::processLine(const std::string &line)
             std::cout << "Error: too large a number." << "\n";
             return ;
         }
-        // std::cout << "ye : " << ye << " mo : " << mo << " dy : " << dy <<"\n";
+        //getprice
+        getPrice(line, nbr_btc);
     }
     else
     {
@@ -157,6 +158,32 @@ void  BitcoinExchange::processLine(const std::string &line)
     }
 }
 
+//5
+void BitcoinExchange::getPrice(const std::string &line, double nbr_btc)
+{
+    std::string date = line.substr(0,10);
+    std::map<std::string, double>::iterator it = d_v.lower_bound(date);
+    if(it == d_v.end())
+    {
+        --it;
+        std::cout << date << " => " << nbr_btc << " = " << it->second * nbr_btc << std::endl;
+    }
+    else if (date != it->first)
+    {
+        if(it != d_v.begin())
+        {
+            --it;
+            std::cout << date << " => " << nbr_btc << " = " << it->second * nbr_btc << std::endl;
+        }
+        else
+        {
+            std::cerr << "Error: bad input => " << line << "\n";
+            return ;
+        }
+    }
+    else
+        std::cout << date << " => " << nbr_btc << " = " << it->second * nbr_btc << std::endl;
+}
 
 //
 void BitcoinExchange::aficher()
