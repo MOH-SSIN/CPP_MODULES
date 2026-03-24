@@ -11,6 +11,43 @@ bool IsCsvFormat(const std::string &buffer)
             buffer[7] == '-' &&
             std::isdigit(buffer[8]) && std::isdigit(buffer[9])));
 }
+bool IsValidLineFormat(const std::string &line)
+{
+    return (std::isdigit(line[0]) && std::isdigit(line[1]) &&
+            std::isdigit(line[2]) && std::isdigit(line[3]) &&
+            line[4] == '-' &&
+            std::isdigit(line[5]) && std::isdigit(line[6]) &&
+            line[7] == '-' &&
+            std::isdigit(line[8]) && std::isdigit(line[9]) &&
+            line[10] == ' ' && line[11] == '|' && line[12] == ' ');
+}
+bool isInvalidDate(int year, int month, int day)
+{
+    int daysInMonth[12] = {
+        31, // Jan
+        28, // Feb
+        31, // Mar
+        30, // Apr
+        31, // May
+        30, // Jun
+        31, // Jul
+        31, // Aug
+        30, // Sep
+        31, // Oct
+        30, // Nov
+        31  // Dec
+    };
+    // si annee bissextile → fevrier = 29
+    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+        daysInMonth[1] = 29;
+    // mois invalide
+    if (month < 1 || month > 12)
+        return true;
+    // jour invalide
+    if (day < 1 || day > daysInMonth[month - 1])
+        return true;
+    return false; // date valide
+}
 
 //0
 BitcoinExchange::BitcoinExchange() : d_v() {}
@@ -30,6 +67,7 @@ BitcoinExchange::~BitcoinExchange() {}
 void BitcoinExchange::processInput(const std::string &inputfile)
 {
     loadDatabase(inputfile);
+    parseInput(inputfile);
 }
 
 //2
@@ -72,10 +110,53 @@ void BitcoinExchange::parseInput(const std::string &filename)
     std::getline(input_file, line);
     if (line != "date | value")
         throw std::runtime_error("Invalid header format. Expected 'date | value' ");
-    // while (std::getline(input_file, line))
-        // parseLine(line);
-    // (void)filename;
+    while (std::getline(input_file, line))
+        processLine(line);
 }
+
+//4
+void  BitcoinExchange::processLine(const std::string &line)
+{
+    if (line.length() > 13)
+    {
+        int ye;
+        int mo;
+        int dy; 
+        std::string value = line.substr(13);
+        std::stringstream ss(value);
+        double nbr_btc;
+        ss >> nbr_btc;
+        if (!IsValidLineFormat(line) || ss.fail() || !ss.eof())
+        {
+            std::cerr << "Error: bad input => " << line << "\n";
+            return ;
+        }
+        ye = atoi(line.substr(0, 4).c_str());
+        mo = atoi(line.substr(5, 2).c_str());
+        dy = atoi(line.substr(8,24).c_str());
+        if (ye < 2009 || isInvalidDate(ye, mo, dy))
+        {
+            std::cerr << "Error: bad input => " << line << "\n";
+            return ;
+        }
+        if (nbr_btc < 0)
+        {
+            std::cout << "Error: not a positive number." << "\n";
+            return ;            
+        }
+        if (nbr_btc > 1000)
+        {
+            std::cout << "Error: too large a number." << "\n";
+            return ;
+        }
+        // std::cout << "ye : " << ye << " mo : " << mo << " dy : " << dy <<"\n";
+    }
+    else
+    {
+        std::cout << "Error: bad input => " << line << "\n";
+    }
+}
+
 
 //
 void BitcoinExchange::aficher()

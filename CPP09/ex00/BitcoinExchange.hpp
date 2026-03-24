@@ -24,6 +24,8 @@ class BitcoinExchange
         void loadDatabase(const std::string &filename);
     //3
         void parseInput(const std::string &filename);
+    //4
+        void processLine(const std::string &line);
     //
         void aficher();
 };
