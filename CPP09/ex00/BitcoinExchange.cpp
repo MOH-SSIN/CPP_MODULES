@@ -4,16 +4,12 @@
 //Fonction Utils
 bool IsCsvFormat(const std::string &buffer)
 {
-    return ((std::isdigit(buffer[0]) &&
-             std::isdigit(buffer[1]) &&
-             std::isdigit(buffer[2]) &&
-             std::isdigit(buffer[3]) &&
-             buffer[4] == '-' &&
-             std::isdigit(buffer[5]) &&
-             std::isdigit(buffer[6]) &&
-             buffer[7] == '-' &&
-             std::isdigit(buffer[8]) &&
-             std::isdigit(buffer[9])));
+    return ((std::isdigit(buffer[0]) && std::isdigit(buffer[1]) &&
+            std::isdigit(buffer[2]) && std::isdigit(buffer[3]) &&
+            buffer[4] == '-' &&
+            std::isdigit(buffer[5]) && std::isdigit(buffer[6]) &&
+            buffer[7] == '-' &&
+            std::isdigit(buffer[8]) && std::isdigit(buffer[9])));
 }
 
 //0
