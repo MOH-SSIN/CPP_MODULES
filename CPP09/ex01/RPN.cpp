@@ -1,6 +1,6 @@
 #include "RPN.hpp"
 
-//0
+//1
 RPN::RPN() {}
 
 RPN::RPN(const RPN &copy)
@@ -17,40 +17,7 @@ RPN &RPN::operator=(const RPN &copy)
 
 RPN::~RPN() {}
 
-//1
-bool RPN::isNumber(const std::string &token)
-{
-    return (token.length() == 1 && std::isdigit(token[0]));
-}
-
-bool RPN::isOperator(const std::string &token)
-{
-    return (token == "+" || token == "-"
-            || token == "*" || token == "/");
-}
-
-int RPN::applyOp(int a, int b, char op)
-{
-    double result;
-
-    if (op == '+') result = (double)a + b;
-    else if (op == '-') result = (double)a - b;
-    else if (op == '*') result = (double)a * b;
-    else if (op == '/')
-    {
-        if (b == 0)
-            throw std::runtime_error("Error: division by zero");
-        result = (double)a / b;
-    }
-    else
-        throw std::runtime_error("Error: invalid operator");
-
-    if (result > INT_MAX || result < INT_MIN)
-        throw std::runtime_error("Error: overflow");
-
-    return ((int)result);
-}
-
+//2
 void RPN::calculate(const std::string &expression)
 {
     std::istringstream  stream(expression);
@@ -84,4 +51,38 @@ void RPN::calculate(const std::string &expression)
         throw std::runtime_error("Error: invalid expression");
 
     std::cout << _stack.top() << std::endl;
+}
+
+//3
+bool RPN::isNumber(const std::string &token)
+{
+    return (token.length() == 1 && std::isdigit(token[0]));
+}
+
+bool RPN::isOperator(const std::string &token)
+{
+    return (token == "+" || token == "-"
+            || token == "*" || token == "/");
+}
+
+int RPN::applyOp(int a, int b, char op)
+{
+    double result;
+
+    if (op == '+') result = (double)a + b;
+    else if (op == '-') result = (double)a - b;
+    else if (op == '*') result = (double)a * b;
+    else if (op == '/')
+    {
+        if (b == 0)
+            throw std::runtime_error("Error: division by zero");
+        result = (double)a / b;
+    }
+    else
+        throw std::runtime_error("Error: invalid operator");
+
+    if (result > INT_MAX || result < INT_MIN)
+        throw std::runtime_error("Error: overflow");
+
+    return ((int)result);
 }
