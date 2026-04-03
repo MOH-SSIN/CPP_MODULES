@@ -3,11 +3,11 @@
 //1
 PmergeMe::PmergeMe() : _odd(-1) {}
 
-
 PmergeMe::PmergeMe(const PmergeMe &other)
 {
     *this = other;
 }
+
 PmergeMe &PmergeMe::operator=(const PmergeMe &other)
 {
     if (this != &other)
@@ -28,7 +28,7 @@ void PmergeMe::parseArgs(int argc, char **argv)
     int nbr;
     int i;
 
-    i = 0;
+    i = 1;
     while (argv[i])
     {
         std::string arg = argv[i];
@@ -43,4 +43,110 @@ void PmergeMe::parseArgs(int argc, char **argv)
         _deq.push_back(nbr);
         i++;
     }
+}
+//3
+void    PmergeMe::print_Vector()
+{
+    //affichage
+    std::cout << "Before: ";
+    for (size_t i = 0; i < _vec.size(); ++i)
+        std::cout << _vec[i] << " ";
+    std::cout << "\n";
+
+    //
+    std::vector<int> orderedVec = mergeInsertSort(_vec);
+}
+
+//4
+std::vector<std::pair<int, int> > PmergeMe::CreatPaire(std::vector<int> &_input, std::vector<std::pair<int, int> > &paireNbr)
+{
+    std::vector<int>::iterator it;
+    for (it = _input.begin(); it != _input.end(); it += 2)
+    {
+        if ((it + 1) == _input.end())
+            break;
+        paireNbr.push_back(std::make_pair(*it, *(it + 1)));
+    }
+    return (paireNbr);
+}
+
+std::vector<long> PmergeMe::generateJacobsthal(size_t pend_size)
+{
+    std::vector<long> jacob;
+    if (pend_size <= 2)
+        return (jacob);
+
+    long a = 0; // J(0)
+    long b = 1; // J(1)
+
+    while (true)
+    {
+        long next = b + 2 * a ;// J(n) = J(n-1) + 2*J(n-2)
+        if ((size_t)next >= pend_size)
+            break;
+        jacob.push_back(next);
+        a = b;
+        b = next;
+    }
+    return (jacob);
+}
+
+std::vector<int>	PmergeMe::mergeInsertSort(std::vector<int> &_input)
+{
+    //Base condition 
+    if (_input.size() <= 1)
+        return (_input);
+    
+    //creat_paires
+    std::vector<std::pair<int, int> > paireNbr;
+    paireNbr = CreatPaire(_input, paireNbr);
+
+    //
+    this->_odd = (_input.size() % 2 != 0) ? _input.back() : -1;
+
+    // //
+    std::vector<int> _main;
+    std::vector<int> _pend;
+    std::vector<std::pair<int, int> >::iterator pair_it = paireNbr.begin();
+    while(pair_it != paireNbr.end())
+    {
+        _main.push_back(std::max(pair_it->first, pair_it->second));
+        _pend.push_back(std::max(pair_it->first, pair_it->second));
+        pair_it++;
+    }
+    if (this->_odd != -1)
+        _pend.push_back(this->_odd);
+    
+    //
+    _main = mergeInsertSort(_main);
+
+    //
+    std::vector<long> jacob = generateJacobsthal(_pend.size());
+    std::vector<long> final_jacob = finalJacobIndices(jacob, _pend);
+    //
+    (void)jacob;
+    return (_input);
+}
+
+
+std::vector<long> PmergeMe::finalJacobIndices(std::vector<long> &jacob, std::vector<int> &_pend)
+{
+    // (void)_pend;
+    std::vector<long > indices = jacob;
+    if (_pend.size() < 3)// <3
+    {
+        indices.clear();
+        if (_pend.size() == 1)
+            indices.push_back(1);
+        else if (_pend.size() == 2)
+        {
+            indices.push_back(1);
+            indices.push_back(2);
+        }
+    }
+    else
+    {
+        
+    }
+    return (jacob);
 }
