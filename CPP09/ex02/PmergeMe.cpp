@@ -123,8 +123,7 @@ std::vector<int>	PmergeMe::mergeInsertSort(std::vector<int> &_input)
     //
     std::vector<long> jacob = generateJacobsthal(_pend.size());
     std::vector<long> final_jacob = finalJacobIndices(jacob, _pend);
-    //
-
+    
     //
     for (size_t i = 0; i < final_jacob.size(); ++i)
     {
