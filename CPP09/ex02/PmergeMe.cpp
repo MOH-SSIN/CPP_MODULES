@@ -124,10 +124,33 @@ std::vector<int>	PmergeMe::mergeInsertSort(std::vector<int> &_input)
     std::vector<long> jacob = generateJacobsthal(_pend.size());
     std::vector<long> final_jacob = finalJacobIndices(jacob, _pend);
     //
-    (void)jacob;
+
+    //
+    for (size_t i = 0; i < final_jacob.size(); ++i)
+    {
+        size_t idx = final_jacob[i];
+
+        if (idx == 0 || idx > _pend.size())
+            continue;
+
+        int valueToInsert = _pend[idx - 1];
+
+        std::vector<int>::iterator position = std::lower_bound(
+            _main.begin(),
+            _main.end(),
+            valueToInsert );
+        _main.insert(position, valueToInsert);
+    }
     return (_input);
 }
 
+std::vector<long> getNumbers(int start, int end)
+{
+    std::vector<long> nbrs;
+    while (--end > start)
+        nbrs.push_back(end);
+    return nbrs;
+}
 
 std::vector<long> PmergeMe::finalJacobIndices(std::vector<long> &jacob, std::vector<int> &_pend)
 {
@@ -146,7 +169,14 @@ std::vector<long> PmergeMe::finalJacobIndices(std::vector<long> &jacob, std::vec
     }
     else
     {
-        
+        size_t i = 1;
+        while (i < jacob.size())
+        {
+            std::vector<long> numbers = getNumbers(jacob[i - 1], jacob[i]);
+            std::vector<long>::iterator it = std::upper_bound(indices.begin(), indices.end(), numbers[0]);
+            indices.insert(it + 1, numbers.begin(), numbers.end());
+            i++;
+        }
     }
-    return (jacob);
+    return (indices);
 }
