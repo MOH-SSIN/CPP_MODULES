@@ -15,8 +15,11 @@ int main(int argc, char **argv)
         PmergeMe _PgMe;
         _PgMe.parseArgs(argc, argv);
 
-        //
+        //vector
         _PgMe.print_Vector();
+
+        //deque
+        _PgMe.print_Deque();
     }
     catch(const std::exception &e)
     {
