@@ -189,6 +189,9 @@ std::vector<long> PmergeMe::finalJacobIndices(std::vector<long> &jacob, std::vec
             indices.insert(it + 1, numbers.begin(), numbers.end());
             i++;
         }
+        std::vector<long>::iterator it = std::max_element(indices.begin(), indices.end());
+        for (size_t i = *it; i < _pend.size(); i++)
+            indices.push_back(i + 1);
     }
     return (indices);
 }
