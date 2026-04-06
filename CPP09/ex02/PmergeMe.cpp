@@ -1,5 +1,16 @@
 #include "PmergeMe.hpp"
 
+//0
+//
+template <typename T>
+void afficher(T& cnt)
+{
+    for(typename T::iterator it = cnt.begin(); it != cnt.end(); it++)
+        std::cout <<  *it << " " ;
+    std::cout << "\n";
+}
+
+
 //1
 PmergeMe::PmergeMe() : _odd(-1) {}
 
@@ -55,6 +66,8 @@ void    PmergeMe::print_Vector()
 
     //
     std::vector<int> orderedVec = mergeInsertSort(_vec);
+    std::cout << "final vect :\n";
+    afficher(orderedVec);
 }
 
 //4
@@ -111,7 +124,7 @@ std::vector<int>	PmergeMe::mergeInsertSort(std::vector<int> &_input)
     while(pair_it != paireNbr.end())
     {
         _main.push_back(std::max(pair_it->first, pair_it->second));
-        _pend.push_back(std::max(pair_it->first, pair_it->second));
+        _pend.push_back(std::min(pair_it->first, pair_it->second));
         pair_it++;
     }
     if (this->_odd != -1)
@@ -140,7 +153,7 @@ std::vector<int>	PmergeMe::mergeInsertSort(std::vector<int> &_input)
             valueToInsert );
         _main.insert(position, valueToInsert);
     }
-    return (_input);
+    return (_main);
 }
 
 std::vector<long> getNumbers(int start, int end)
