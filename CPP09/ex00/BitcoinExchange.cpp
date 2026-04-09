@@ -113,19 +113,20 @@ void BitcoinExchange::parseLine(const std::string &line)
         std::string value = line.substr(13);//tu prends la partie après |
         std::stringstream ss(value);
         ss >> nbr_btc;
-        // std::cout << "nbt_btc : " << nbr_btc << "\n";
+
         if (!isValideFormatInput(line) || ss.fail() || !ss.eof())
         {
-            std::cerr << "Error: bad input => " << line << "\n";
+            std::cerr << "Error: 0 bad input => " << line << "\n";
             return ;
         }
+
         int yr = atoi(line.substr(0 ,4).c_str());
         int mo = atoi(line.substr(5 ,2).c_str());
         int dy = atoi(line.substr(8 ,2).c_str());
 
         if (yr < 2009 || mo < 1 || mo > 12 || dy < 1 || isInvalidDate(yr, mo, dy))
         {
-            std::cerr << "Error: bad input => " << line << "\n";
+            std::cerr << "Error: 1 bad input => " << line << "\n";
             return;
         }
         if (nbr_btc > 1000)
@@ -138,9 +139,25 @@ void BitcoinExchange::parseLine(const std::string &line)
             std::cerr << "Error: not a positive number." << "\n";
             return;
         }
+
+        std::string date = line.substr(0,10);
+        std::map<std::string, double>::iterator it = d_t.lower_bound(date);
+
+        if (it == d_t.end())
+            --it;
+        else
+        {
+            if (it->first != date)
+            {
+                if (it == d_t.begin()) {}
+                else
+                    --it;
+            }
+        }
+        std::cout << date << " => " << nbr_btc << " = " << it->second * nbr_btc << "\n";
     }
     else
-        std::cerr << "Error: bad input => " << line << "\n";
+        std::cerr << "Error: 3 bad input => " << line << "\n";
 }
 
 void BitcoinExchange::parseInputFile(const std::string &filename)
