@@ -1,7 +1,6 @@
 #include "BitcoinExchange.hpp"
 
-
-
+//1
 BitcoinExchange::BitcoinExchange() : d_t() {}
 
 BitcoinExchange::BitcoinExchange(const BitcoinExchange&other) : d_t(other.d_t){};
@@ -16,7 +15,7 @@ BitcoinExchange& BitcoinExchange::operator=(const BitcoinExchange&other)
 BitcoinExchange::~BitcoinExchange() {}
 
 
-//0
+//2
 bool IsValidCsv(const std::string &line)
 {
     return (std::isdigit(line[0]) &&
@@ -33,8 +32,6 @@ bool IsValidCsv(const std::string &line)
 
 void BitcoinExchange::loadDatabase(const std::string &argv)
 {
-    (void)argv;
-
     std::ifstream data_file("data.csv");
     std::ifstream input_file(argv.c_str());
     if (!data_file.is_open() || !input_file.is_open())
@@ -68,7 +65,7 @@ void BitcoinExchange::loadDatabase(const std::string &argv)
     }
 }
 
-//
+//2
 bool isValideFormatInput(const std::string &line)
 {
     return (std::isdigit(line[0]) &&
@@ -110,7 +107,7 @@ void BitcoinExchange::parseLine(const std::string &line)
     {
         double  nbr_btc;
     
-        std::string value = line.substr(13);//tu prends la partie après |
+        std::string value = line.substr(13);
         std::stringstream ss(value);
         ss >> nbr_btc;
 
@@ -126,7 +123,7 @@ void BitcoinExchange::parseLine(const std::string &line)
 
         if (yr < 2009 || mo < 1 || mo > 12 || dy < 1 || isInvalidDate(yr, mo, dy))
         {
-            std::cerr << "Error: 1 bad input => " << line << "\n";
+            std::cerr << "Error: bad input => " << line << "\n";
             return;
         }
         if (nbr_btc > 1000)
@@ -157,7 +154,7 @@ void BitcoinExchange::parseLine(const std::string &line)
         std::cout << date << " => " << nbr_btc << " = " << it->second * nbr_btc << "\n";
     }
     else
-        std::cerr << "Error: 3 bad input => " << line << "\n";
+        std::cerr << "Error: bad input => " << line << "\n";
 }
 
 void BitcoinExchange::parseInputFile(const std::string &filename)

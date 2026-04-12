@@ -40,5 +40,4 @@ class PmergeMe
 		std::deque<long> finalJacobIndices(std::deque<long> &jacob, std::deque<int> &_pend);
 };
 
-
 #endif

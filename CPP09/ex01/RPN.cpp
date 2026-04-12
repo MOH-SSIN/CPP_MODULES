@@ -50,7 +50,7 @@ void RPN::calculate(const std::string &expression)
     if (_stack.size() != 1)
         throw std::runtime_error("Error: invalid expression");
 
-    std::cout << _stack.top() << std::endl;
+    std::cout << _stack.top() << "\n";
 }
 
 //3

@@ -1,7 +1,6 @@
 #include "PmergeMe.hpp"
 
 //0
-//
 template <typename T>
 void afficher(T& cnt)
 {
@@ -9,7 +8,6 @@ void afficher(T& cnt)
         std::cout <<  *it << " " ;
     std::cout << "\n";
 }
-
 
 //1
 PmergeMe::PmergeMe() : _odd(-1) {}
@@ -95,7 +93,7 @@ void    PmergeMe::print_Deque()
     double timeVec = static_cast<double>(dequeEndTime - dequeStartTime) / CLOCKS_PER_SEC * 1e6;
     std::cout << "Time to process a range of " << _deq.size()
             << " elements with std::deque : " << std::setprecision(5)
-            << timeVec << " us" << std::endl;
+            << timeVec << " us" << "\n";
 }
 
 //4
@@ -230,7 +228,7 @@ std::deque<int>	PmergeMe::mergeInsertSort(std::deque<int> &_input)
     //
     this->_odd = (_input.size() % 2 != 0) ? _input.back() : -1;
 
-    // // //
+    //
     std::deque<int> _main;
     std::deque<int> _pend;
     std::deque<std::pair<int, int> >::iterator pair_it = paireNbr.begin();
@@ -243,14 +241,14 @@ std::deque<int>	PmergeMe::mergeInsertSort(std::deque<int> &_input)
     if (this->_odd != -1)
         _pend.push_back(this->_odd);
     
-    // //
+    //
     _main = mergeInsertSort(_main);
 
-    // //
+    //
     std::deque<long> jacob = d_generateJacobsthal(_pend.size());
     std::deque<long> final_jacob = finalJacobIndices(jacob, _pend);
     
-    // //
+    //
     for (size_t i = 0; i < final_jacob.size(); ++i)
     {
         size_t idx = final_jacob[i];

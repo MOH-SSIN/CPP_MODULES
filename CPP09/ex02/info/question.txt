@@ -1,5 +1,0 @@
-=> pourquoi on faire le recursive ok 
-=> La recherche dichotomique (binary serach)
-=> std::lower_bound et std::binary_serach
-=> pourquoi on ulitser ong double 
-=> 
