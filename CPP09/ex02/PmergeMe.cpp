@@ -79,17 +79,17 @@ void    PmergeMe::print_Deque()
 {
     //affichage
     clock_t dequeStartTime = clock();
-    std::cout << "Before: ";
-    for (size_t i = 0; i < _deq.size(); ++i)
-        std::cout << _deq[i] << " ";
-    std::cout << "\n";
+    // std::cout << "Before: ";
+    // for (size_t i = 0; i < _deq.size(); ++i)
+    //     std::cout << _deq[i] << " ";
+    // std::cout << "\n";
     std::deque<int> orderedDeq = mergeInsertSort(_deq);
     clock_t dequeEndTime = clock();
 
-    std::cout << "After: ";
-    for (size_t i = 0; i < orderedDeq.size(); ++i)
-        std::cout << orderedDeq[i] << " ";
-    std::cout << "\n";
+    // std::cout << "After: ";
+    // for (size_t i = 0; i < orderedDeq.size(); ++i)
+    //     std::cout << orderedDeq[i] << " ";
+    // std::cout << "\n";
     double timeVec = static_cast<double>(dequeEndTime - dequeStartTime) / CLOCKS_PER_SEC * 1e6;
     std::cout << "Time to process a range of " << _deq.size()
             << " elements with std::deque : " << std::setprecision(5)
