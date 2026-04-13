@@ -25,5 +25,4 @@ class BitcoinExchange
         void parseInputFile(const std::string &filename);
 };
 
-
 #endif
