@@ -185,7 +185,7 @@ std::vector<int> PmergeMe::mergeInsertSort(std::vector<int> &_input)
     if (this->_odd != -1)
         _pend.push_back(this->_odd);
 
-    // ✅ NOUVEAU : sauvegarder les partenaires AVANT la récursion
+    //sauvegarder les partenaires AVANT la récursion
     std::vector<int> _mainOriginal = _main;
 
     _main = mergeInsertSort(_main);
@@ -202,20 +202,20 @@ std::vector<int> PmergeMe::mergeInsertSort(std::vector<int> &_input)
 
         int valueToInsert = _pend[idx - 1];
 
-        // ✅ NOUVEAU : trouver la borne partenaire
+        //trouver la borne partenaire
         std::vector<int>::iterator bound = _main.end();
         if (idx - 1 < _mainOriginal.size())
         {
             int partnerValue = _mainOriginal[idx - 1];
             bound = std::lower_bound(_main.begin(), _main.end(), partnerValue);
             if (bound != _main.end())
-                ++bound; // on inclut le partenaire lui-même comme borne
+                ++bound;
         }
 
-        // ✅ NOUVEAU : chercher uniquement avant le partenaire
+        //chercher uniquement avant le partenaire
         std::vector<int>::iterator position = std::lower_bound(
             _main.begin(),
-            bound,          // ← borne partenaire au lieu de _main.end()
+            bound,
             valueToInsert
         );
         _main.insert(position, valueToInsert);
@@ -245,7 +245,7 @@ std::deque<int> PmergeMe::mergeInsertSort(std::deque<int> &_input)
     if (this->_odd != -1)
         _pend.push_back(this->_odd);
 
-    // ✅ NOUVEAU : sauvegarder les partenaires AVANT la récursion
+    //sauvegarder les partenaires AVANT la récursion
     std::deque<int> _mainOriginal = _main;
 
     _main = mergeInsertSort(_main);
@@ -262,7 +262,7 @@ std::deque<int> PmergeMe::mergeInsertSort(std::deque<int> &_input)
 
         int valueToInsert = _pend[idx - 1];
 
-        // ✅ NOUVEAU : trouver la borne partenaire
+        //NOUVEAU : trouver la borne partenaire
         std::deque<int>::iterator bound = _main.end();
         if (idx - 1 < _mainOriginal.size())
         {
@@ -272,10 +272,10 @@ std::deque<int> PmergeMe::mergeInsertSort(std::deque<int> &_input)
                 ++bound;
         }
 
-        // ✅ NOUVEAU : chercher uniquement avant le partenaire
+        //chercher uniquement avant le partenaire
         std::deque<int>::iterator position = std::lower_bound(
             _main.begin(),
-            bound,          // ← borne partenaire au lieu de _main.end()
+            bound,
             valueToInsert
         );
         _main.insert(position, valueToInsert);
@@ -333,7 +333,6 @@ std::vector<long> PmergeMe::finalJacobIndices(std::vector<long> &jacob, std::vec
 
 std::deque<long> PmergeMe::finalJacobIndices(std::deque<long> &jacob, std::deque<int> &_pend)
 {
-    // (void)_pend;
     std::deque<long > indices = jacob;
     if (_pend.size() < 3)// <3
     {
